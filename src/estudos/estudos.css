@@ -1,0 +1,414 @@
+/* Módulo Trilha de Estudos — isolado do portfólio, mesma identidade visual. */
+
+.estudos {
+  width: 100%;
+  padding: 40px 0 96px;
+}
+
+.estudos-voltar {
+  display: block;
+  width: fit-content;
+  margin-bottom: 40px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+
+.estudos-voltar:hover {
+  color: var(--accent);
+}
+
+.estudos-cabecalho .eyebrow {
+  margin-bottom: 22px;
+}
+
+.estudos-cabecalho h1 {
+  max-width: 18ch;
+  margin: 14px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 8vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.estudos-descricao {
+  max-width: 62ch;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.estudos-resumo {
+  margin-top: 36px;
+  padding: 22px 18px;
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  background:
+    radial-gradient(420px 220px at 100% 0%, rgba(34, 211, 238, 0.14), transparent 65%),
+    linear-gradient(160deg, rgba(21, 30, 46, 0.92), rgba(13, 18, 27, 0.95));
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+}
+
+.estudos-resumo-numeros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.estudos-resumo-numeros p {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+
+.estudos-resumo-numeros strong {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 5vw, 2rem);
+  line-height: 1;
+}
+
+.estudos-resumo-numeros span {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.estudos-barra {
+  height: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: rgba(7, 9, 13, 0.8);
+}
+
+.estudos-barra-preenchimento {
+  height: 100%;
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.55), var(--accent));
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.55);
+  transition: width 320ms ease;
+}
+
+.estudos-continuar {
+  width: 100%;
+  margin-top: 20px;
+  padding: 15px 18px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #04141a;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+.estudos-continuar:hover {
+  filter: brightness(1.1);
+}
+
+.estudos-concluida {
+  margin: 20px 0 0;
+  color: var(--ok);
+  font-family: var(--font-mono);
+}
+
+.estudos-nota {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.estudos-fase {
+  margin-top: 72px;
+}
+
+.estudos-fase-selo {
+  display: inline-block;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
+.estudos-fase-cabecalho h2 {
+  margin: 16px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 6vw, 2.4rem);
+  letter-spacing: -0.02em;
+}
+
+.estudos-fase-cabecalho > p:not(.estudos-fase-selo) {
+  max-width: 62ch;
+  margin: 12px 0 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.estudos-fase-progresso {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.estudos-fase-progresso span {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.estudos-semana {
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(21, 30, 46, 0.72), rgba(13, 18, 27, 0.92));
+}
+
+.estudos-semana.is-completa {
+  border-color: rgba(52, 211, 153, 0.5);
+}
+
+.estudos-semana-botao {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 18px 16px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.estudos-semana-numero {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.estudos-semana.is-completa .estudos-semana-numero {
+  color: var(--ok);
+}
+
+.estudos-semana-titulo {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.estudos-semana-titulo strong {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+}
+
+.estudos-semana-titulo span {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.estudos-semana-seta {
+  margin-left: auto;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+}
+
+.estudos-semana > .estudos-barra {
+  height: 6px;
+  margin: 0 16px 18px;
+}
+
+.estudos-semana-corpo {
+  padding: 0 16px 20px;
+}
+
+.estudos-dias {
+  display: grid;
+  gap: 14px;
+}
+
+.estudos-dia {
+  padding: 18px;
+  border: 1px solid var(--line);
+  background: rgba(7, 9, 13, 0.55);
+}
+
+.estudos-dia.is-concluido {
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+.estudos-dia.is-concluido .estudos-dia-titulo strong {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.estudos-dia-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  cursor: pointer;
+}
+
+.estudos-dia-check input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.estudos-check-caixa {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  color: #04141a;
+  font-weight: 800;
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+}
+
+.estudos-dia.is-concluido .estudos-check-caixa {
+  border-color: var(--ok);
+  background: var(--ok);
+}
+
+.estudos-dia-check input:focus-visible + .estudos-check-caixa {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.estudos-dia-titulo {
+  display: grid;
+  gap: 4px;
+}
+
+.estudos-dia-titulo strong {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  line-height: 1.35;
+}
+
+.estudos-dia-titulo span {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+}
+
+.estudos-dia p {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.estudos-dia p strong {
+  color: #cbd5e1;
+}
+
+.estudos-dia ul,
+.estudos-semana-extra ul {
+  display: grid;
+  gap: 7px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.estudos-dia li,
+.estudos-semana-extra li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.estudos-dia li::before,
+.estudos-semana-extra li::before {
+  content: '';
+  position: absolute;
+  top: 0.58em;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+}
+
+.estudos-dia-saida {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.estudos-semana-extra {
+  display: grid;
+  gap: 24px;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.estudos-semana-extra h3 {
+  margin: 0;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.estudos-entregavel-tipo {
+  padding: 2px 7px;
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+@media (min-width: 720px) {
+  .estudos {
+    padding-top: 56px;
+  }
+
+  .estudos-resumo {
+    padding: 26px;
+  }
+
+  .estudos-resumo-numeros {
+    gap: 16px;
+  }
+
+  .estudos-semana-botao {
+    padding: 20px 22px 16px;
+  }
+
+  .estudos-semana > .estudos-barra {
+    margin: 0 22px 20px;
+  }
+
+  .estudos-semana-corpo {
+    padding: 0 22px 24px;
+  }
+
+  .estudos-dias {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .estudos-semana-extra {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

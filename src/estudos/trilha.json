@@ -1,0 +1,5480 @@
+{
+  "meta": {
+    "nome": "Trilha de estudos: Engenharia de Software, Arquitetura e IA aplicada (24 semanas)",
+    "versao": "1.0",
+    "descricao": "Roadmap dia a dia para consolidar arquitetura, enxertar engenharia de IA no produto e tratar segurança como trilha transversal. Cada dia tem tema, o que estudar e saída; cada semana tem done-when mensurável.",
+    "data_inicio": null,
+    "dias_por_semana": 6,
+    "dia_7": "livre/recuperação (não está nos dados)",
+    "carga_media_semana_min": 255,
+    "estrutura_sessao_35min": {
+      "recordar_ontem_min": 5,
+      "material_novo_min": 15,
+      "construir_testar_no_produto_min": 10,
+      "feynman_e_lacuna_min": 5
+    },
+    "trilhas": [
+      "tronco",
+      "seguranca",
+      "produto",
+      "revisao"
+    ],
+    "tipos_entregavel": [
+      "adr",
+      "diagrama",
+      "documento",
+      "teste",
+      "codigo",
+      "ci",
+      "relatorio",
+      "dataset",
+      "post"
+    ],
+    "ajustes_aplicados": [
+      "Fundamentos de teste na Fase 1 e fitness functions na Fase 2 (antes da Fase de mudança segura)",
+      "Hexagonal e Clean fundidos em 1 semana; hexagonal antes de DDD tático",
+      "Outbox, idempotência e consistência entre módulos adicionados (semana 8)",
+      "Tabelas de RAG reduzidas a invariantes na Fase 3; schema final só na Fase 4",
+      "Spike descartável de RAG nas semanas 7-8 e golden set incremental (8 perguntas/semana da semana 5 à 17)",
+      "Vigência/versão de norma, verificação de citação e abstenção adicionadas ao RAG",
+      "Evals divididos em 2 semanas (recuperação e geração) + gate no CI",
+      "MCP e agentes reduzidos a 1 semana (agente limitado vira extra opcional)",
+      "CI de segredos e dependências na semana 1; threat model refeito na semana 13; LGPD mapeada na semana 4",
+      "Backup/restore testado e auditoria imutável adicionados (semanas 9 e 11)"
+    ],
+    "regras": {
+      "criterio_de_conclusao": "teste falhando e depois passando, ADR registrada ou medida com limiar; nunca 'li sobre o assunto'",
+      "repeticao": "se o done-when da semana não for cumprido, repete a semana no máximo 1 vez; depois registra como dívida e segue",
+      "fontes": "fontes_sugeridas são ponto de partida: valide edição e link antes de usar como material do curso"
+    },
+    "modelo_de_dados": {
+      "entidades": [
+        "fases",
+        "semanas",
+        "dias",
+        "entregaveis",
+        "decisoes_adiadas"
+      ],
+      "relacoes": [
+        "semanas.fase_id -> fases.id",
+        "dias.semana_id -> semanas.id",
+        "dias.fase_id -> fases.id",
+        "entregaveis.semana_id -> semanas.id"
+      ],
+      "campos_de_progresso": "objetos 'progresso' em semanas e dias, e status/url em entregaveis e em fases.post_publico, são os campos que o seu sistema atualiza"
+    }
+  },
+  "fases": [
+    {
+      "id": "F1",
+      "ordem": 1,
+      "nome": "Fundamentos, vocabulário e testes",
+      "semana_inicio": 1,
+      "semana_fim": 4,
+      "objetivo": "Nomear o que já foi implementado por intuição e registrar o porquê (ADR, C4); base de teste e CI de segurança.",
+      "post_publico": {
+        "semana": 4,
+        "titulo_sugerido": "Post 1: o trade-off que justifica o monólito modular e a condição que o reverteria",
+        "url": null,
+        "status": "pendente"
+      }
+    },
+    {
+      "id": "F2",
+      "ordem": 2,
+      "nome": "DDD, Hexagonal e módulos",
+      "semana_inicio": 5,
+      "semana_fim": 8,
+      "objetivo": "Fronteiras: contextos, portas/adaptadores, agregados, API pública e eventos entre módulos.",
+      "post_publico": {
+        "semana": 8,
+        "titulo_sugerido": "Post 2: do intuitivo ao nomeado: DDD, hexagonal e eventos num monólito modular",
+        "url": null,
+        "status": "pendente"
+      }
+    },
+    {
+      "id": "F3",
+      "ordem": 3,
+      "nome": "Dados, RLS e mudança segura",
+      "semana_inicio": 9,
+      "semana_fim": 12,
+      "objetivo": "Postgres como garantia de invariantes; RLS provada por teste de ataque; migrations seguras; refatoração segura.",
+      "post_publico": {
+        "semana": 12,
+        "titulo_sugerido": "Post 3: multi-tenancy com RLS provada por teste de ataque",
+        "url": null,
+        "status": "pendente"
+      }
+    },
+    {
+      "id": "F4",
+      "ordem": 4,
+      "nome": "LLM e RAG com citações",
+      "semana_inicio": 13,
+      "semana_fim": 17,
+      "objetivo": "Do fundamento de LLM ao Q&A v1 do módulo de conhecimento, com citação verificável e abstenção.",
+      "post_publico": {
+        "semana": 17,
+        "titulo_sugerido": "Post 4: RAG sobre normas com citação verificável",
+        "url": null,
+        "status": "pendente"
+      }
+    },
+    {
+      "id": "F5",
+      "ordem": 5,
+      "nome": "Evals, observabilidade e segurança de IA",
+      "semana_inicio": 18,
+      "semana_fim": 21,
+      "objetivo": "Medir, barrar regressão no CI e atacar o sistema (red-team).",
+      "post_publico": {
+        "semana": 21,
+        "titulo_sugerido": "Post 5: medindo RAG: golden set, juiz calibrado e gate no CI",
+        "url": null,
+        "status": "pendente"
+      }
+    },
+    {
+      "id": "F6",
+      "ordem": 6,
+      "nome": "MCP, hardening e capstone",
+      "semana_inicio": 22,
+      "semana_fim": 24,
+      "objetivo": "MCP somente leitura, workflow com humano, hardening e prova pública.",
+      "post_publico": {
+        "semana": 24,
+        "titulo_sugerido": "Post 6: capstone com números reais",
+        "url": null,
+        "status": "pendente"
+      }
+    }
+  ],
+  "semanas": [
+    {
+      "id": "S01",
+      "numero": 1,
+      "fase_id": "F1",
+      "titulo": "Arquitetura como trade-offs",
+      "fontes_sugeridas": [
+        "Richards & Ford, Fundamentals of Software Architecture (caps. iniciais)",
+        "Documentação do scanner de segredos e de dependências escolhido"
+      ],
+      "done_when": [
+        "Escrever de memória, em 10 min, o trade-off que justifica o monólito modular e a condição que o reverteria",
+        "CI falha ao introduzir um segredo falso (testado e revertido)",
+        "3 características dominantes com cenário mensurável"
+      ],
+      "revisao_espacada_semanas": [],
+      "golden_set_meta_acumulada": null,
+      "regra_repeticao": {
+        "repete_se_falhar": true,
+        "max_repeticoes": 1,
+        "depois": "registrar como divida e seguir"
+      },
+      "progresso": {
+        "status": "pendente",
+        "tentativas": 0,
+        "data_inicio": null,
+        "data_fim": null,
+        "horas_reais": null,
+        "lacuna_proxima_semana": "",
+        "notas": ""
+      }
+    },
+    {
+      "id": "S02",
+      "numero": 2,
+      "fase_id": "F1",
+      "titulo": "SOLID, DIP e fundamentos de teste",
+      "fontes_sugeridas": [
+        "Robert Martin, Clean Architecture (partes de princípios de design)",
+        "Khorikov, Unit Testing: Principles, Practices, and Patterns"
+      ],
+      "done_when": [
+        "Explicar DIP vs DI sem notas, com exemplo seu",
+        "1 refatoração DIP com teste vermelho→verde no histórico do git",
+        "Lista de autoridade por módulo escrita"
+      ],
+      "revisao_espacada_semanas": [
+        "S01"
+      ],
+      "golden_set_meta_acumulada": null,
+      "regra_repeticao": {
+        "repete_se_falhar": true,
+        "max_repeticoes": 1,
+        "depois": "registrar como divida e seguir"
+      },
+      "progresso": {
+        "status": "pendente",
+        "tentativas": 0,
+        "data_inicio": null,
+        "data_fim": null,
+        "horas_reais": null,
+        "lacuna_proxima_semana": "",
+        "notas": ""
+      }
+    },
+    {
+      "id": "S03",
+      "numero": 3,
+      "fase_id": "F1",
+      "titulo": "Padrões de projeto como vocabulário",
+      "fontes_sugeridas": [
+        "Refactoring.Guru (catálogo de padrões)",
+        "Gamma et al., Design Patterns (consulta)"
+      ],
+      "done_when": [
+        "Tabela com ≥8 padrões nomeados no código real",
+        "Distinguir Strategy/Adapter/Facade sem notas",
+        "Teste: módulo inválido é rejeitado pelo registry"
+      ],
+      "revisao_espacada_semanas": [
+        "S02"
+      ],
+      "golden_set_meta_acumulada": null,
+      "regra_repeticao": {
+        "repete_se_falhar": true,
+        "max_repeticoes": 1,
+        "depois": "registrar como divida e seguir"
+      },
+      "progresso": {
+        "status": "pendente",
+        "tentativas": 0,
+        "data_inicio": null,
+        "data_fim": null,
+        "horas_reais": null,
+        "lacuna_proxima_semana": "",
+        "notas": ""
+      }
+    },
+    {
+      "id": "S04",
+      "numero": 4,
+      "fase_id": "F1",
+      "titulo": "ADRs, C4 e o registro do porquê",
+      "fontes_sugeridas": [
+        "Nygard, 'Documenting Architecture Decisions'",
+        "adr.github.io",
+        "c4model.com",
+        "Lei 13.709/2018 (LGPD)"
+      ],
+      "done_when": [
+        "3 ADRs com contexto, ≥2 alternativas rejeitadas, consequências negativas e condição de reversão",
+        "C4 níveis 1 e 2 versionado no repo",
+        "Mapa de fluxo de dados LGPD v1",
+        "Texto de memória (10 min) sobre o trade-off do monólito, comparado a um rubric (≥4 de 5 itens)"
+      ],
+      "revisao_espacada_semanas": [
+        "S03"
+      ],
+      "golden_set_meta_acumulada": null,
+      "regra_repeticao": {
+        "repete_se_falhar": true,
+        "max_repeticoes": 1,
+        "depois": "registrar como divida e seguir"
+      },
+      "progresso": {
+        "status": "pendente",
+        "tentativas": 0,
+        "data_inicio": null,
+        "data_fim": null,
+        "horas_reais": null,
+        "lacuna_proxima_semana": "",
+        "notas": ""
+      }
+    },
+    {
+      "id": "S05",
+      "numero": 5,
+      "fase_id": "F2",
+      "titulo": "DDD estratégico",
+      "fontes_sugeridas": [
+        "Khononov, Learning Domain-Driven Design",
+        "Evans, Domain-Driven Design (parte de contextos)",
+        "DDD Crew: Context Mapping"
+      ],
+      "done_when": [
+        "Mapa de contextos com tipo de relação em cada seta",
+        "Glossário com ≥15 termos e contexto",
+        "Golden set: 8 perguntas com fonte esperada"
+      ],
+      "revisao_espacada_semanas": [
+        "S04",
+        "S01"
+      ],
+      "golden_set_meta_acumulada": 8,
+      "regra_repeticao": {
+        "repete_se_falhar": true,
+        "max_repeticoes": 1,
+        "depois": "registrar como divida e seguir"
+      },
+      "progresso": {
+        "status": "pendente",
+        "tentativas": 0,
+        "data_inicio": null,
+        "data_fim": null,
+        "horas_reais": null,
+        "lacuna_proxima_semana": "",
+        "notas": ""
+      }
+    },
+    {
+      "id": "S06",
+      "numero": 6,
+      "fase_id": "F2",
+      "titulo": "Hexagonal, Clean e fitness functions",
+      "fontes_sugeridas": [
+        "Cockburn, Hexagonal Architecture",
+        "Martin, Clean Architecture",
+        "Ford/Parsons/Kua, Building Evolutionary Architectures"
+      ],
+      "done_when": [
+        "Fitness function falha com import proibido e passa ao remover (commits vermelho→verde)",
+        "Adaptador trocado em teste sem alterar nenhuma linha do diretório de domínio",
+        "ConhecimentoPort definida com adaptador fake"
+      ],
+      "revisao_espacada_semanas": [
+        "S05",
+        "S02"
+      ],
+      "golden_set_meta_acumulada": 16,
+      "regra_repeticao": {
+        "repete_se_falhar": true,
+        "max_repeticoes": 1,
+        "depois": "registrar como divida e seguir"
+      },
+      "progresso": {
+        "status": "pendente",
+        "tentativas": 0,
+        "data_inicio": null,
+        "data_fim": null,
+        "horas_reais": null,
+        "lacuna_proxima_semana": "",
+        "notas": ""
+      }
+    },
+    {
+      "id": "S07",
+      "numero": 7,
+      "fase_id": "F2",
+      "titulo": "DDD tático",
+      "fontes_sugeridas": [
+        "Khononov, Learning Domain-Driven Design (parte tática)",
+        "Vernon, 'Effective Aggregate Design' (3 partes)"
+      ],
+      "done_when": [
+        "≥3 invariantes de 1 agregado cobertas por testes que falharam antes",
+        "1 invariante de segurança/LGPD como teste",
+        "Spike: 20 trechos de 1 NR embedados e top-5 recuperado por pergunta"
+      ],
+      "revisao_espacada_semanas": [
+        "S06",
+        "S03"
+      ],
+      "golden_set_meta_acumulada": 24,
+      "regra_repeticao": {
+        "repete_se_falhar": true,
+        "max_repeticoes": 1,
+        "depois": "registrar como divida e seguir"
+      },
+      "progresso": {
+        "status": "pendente",
+        "tentativas": 0,
+        "data_inicio": null,
+        "data_fim": null,
+        "horas_reais": null,
+        "lacuna_proxima_semana": "",
+        "notas": ""
+      }
+    },
+    {
+      "id": "S08",
+      "numero": 8,
+      "fase_id": "F2",
+      "titulo": "Monólito modular, eventos entre módulos e outbox",
+      "fontes_sugeridas": [
+        "Kleppmann, Designing Data-Intensive Applications (consistência, mensagens)",
+        "Grzybek, Modular Monolith with DDD (repositório de referência)",
+        "Simon Brown, palestras sobre monólito modular"
+      ],
+      "done_when": [
+        "Evento publicado via outbox na mesma transação do agregado, com teste que falhou antes",
+        "Evento/webhook reprocessado 2 vezes produz 1 efeito",
+        "Spike: resposta com citação e recall@5 baseline no golden set parcial"
+      ],
+      "revisao_espacada_semanas": [
+        "S07",
+        "S04"
+      ],
+      "golden_set_meta_acumulada": 32,
+      "regra_repeticao": {
+        "repete_se_falhar": true,
+        "max_repeticoes": 1,
+        "depois": "registrar como divida e seguir"
+      },
+      "progresso": {
+        "status": "pendente",
+        "tentativas": 0,
+        "data_inicio": null,
+        "data_fim": null,
+        "horas_reais": null,
+        "lacuna_proxima_semana": "",
+        "notas": ""
+      }
+    },
+    {
+      "id": "S09",
+      "numero": 9,
+      "fase_id": "F3",
+      "titulo": "Modelagem Postgres para módulos",
+      "fontes_sugeridas": [
+        "Documentação PostgreSQL: DDL constraints, índices, isolamento de transação",
+        "Kleppmann, DDIA (cap. de transações)"
+      ],
+      "done_when": [
+        "Constraints cobrindo ≥5 invariantes do modelo, com teste que viola cada uma",
+        "Auditoria append-only: UPDATE e DELETE falham em teste",
+        "Documento de 1 página com os invariantes das tabelas de RAG (não é o schema final)"
+      ],
+      "revisao_espacada_semanas": [
+        "S08",
+        "S05"
+      ],
+      "golden_set_meta_acumulada": 40,
+      "regra_repeticao": {
+        "repete_se_falhar": true,
+        "max_repeticoes": 1,
+        "depois": "registrar como divida e seguir"
+      },
+      "progresso": {
+        "status": "pendente",
+        "tentativas": 0,
+        "data_inicio": null,
+        "data_fim": null,
+        "horas_reais": null,
+        "lacuna_proxima_semana": "",
+        "notas": ""
+      }
+    },
+    {
+      "id": "S10",
+      "numero": 10,
+      "fase_id": "F3",
+      "titulo": "RLS e multi-tenancy em profundidade",
+      "fontes_sugeridas": [
+        "Supabase: documentação de Row Level Security",
+        "PostgreSQL: Row Security Policies"
+      ],
+      "done_when": [
+        "0 tabelas de schema exposto sem RLS (query de auditoria no CI)",
+        "Leitura cross-tenant retorna 0 linhas nas tabelas cobertas; escrita cross-tenant falha por WITH CHECK",
+        "using(true) em policy derruba o CI (provado com commit deliberado)"
+      ],
+      "revisao_espacada_semanas": [
+        "S09",
+        "S06"
+      ],
+      "golden_set_meta_acumulada": 48,
+      "regra_repeticao": {
+        "repete_se_falhar": true,
+        "max_repeticoes": 1,
+        "depois": "registrar como divida e seguir"
+      },
+      "progresso": {
+        "status": "pendente",
+        "tentativas": 0,
+        "data_inicio": null,
+        "data_fim": null,
+        "horas_reais": null,
+        "lacuna_proxima_semana": "",
+        "notas": ""
+      }
+    },
+    {
+      "id": "S11",
+      "numero": 11,
+      "fase_id": "F3",
+      "titulo": "Migrations seguras, expand-contract e restore",
+      "fontes_sugeridas": [
+        "Documentação PostgreSQL: ALTER TABLE, CREATE INDEX, Explicit Locking",
+        "Supabase: migrations",
+        "GoCardless: 'Zero-downtime Postgres migrations'"
+      ],
+      "done_when": [
+        "Migration expand-contract com código antigo e novo funcionando e rollback possível em cada passo",
+        "Backfill em lotes retomável, testado com interrupção",
+        "Restore testado e tempo registrado (RTO observado)"
+      ],
+      "revisao_espacada_semanas": [
+        "S10",
+        "S07"
+      ],
+      "golden_set_meta_acumulada": 56,
+      "regra_repeticao": {
+        "repete_se_falhar": true,
+        "max_repeticoes": 1,
+        "depois": "registrar como divida e seguir"
+      },
+      "progresso": {
+        "status": "pendente",
+        "tentativas": 0,
+        "data_inicio": null,
+        "data_fim": null,
+        "horas_reais": null,
+        "lacuna_proxima_semana": "",
+        "notas": ""
+      }
+    },
+    {
+      "id": "S12",
+      "numero": 12,
+      "fase_id": "F3",
+      "titulo": "Mudança segura: golden master, strangler e planos de consulta",
+      "fontes_sugeridas": [
+        "Feathers, Working Effectively with Legacy Code",
+        "Fowler, Refactoring; bliki: StranglerFigApplication, ParallelChange",
+        "Documentação PostgreSQL: EXPLAIN"
+      ],
+      "done_when": [
+        "Golden master pega mudança intencional no PDF (falha e é aprovada conscientemente)",
+        "Teste de IDOR: tenant A com id do tenant B recebe 403/404 em todas as rotas de objeto",
+        "Fitness derruba o CI para rota sem auth e tabela sem RLS",
+        "Caminho legado estrangulado; código antigo removível em 1 PR",
+        "Queries principais sem seq scan por tenant_id e p95 abaixo da meta que você definir"
+      ],
+      "revisao_espacada_semanas": [
+        "S11",
+        "S08"
+      ],
+      "golden_set_meta_acumulada": 64,
+      "regra_repeticao": {
+        "repete_se_falhar": true,
+        "max_repeticoes": 1,
+        "depois": "registrar como divida e seguir"
+      },
+      "progresso": {
+        "status": "pendente",
+        "tentativas": 0,
+        "data_inicio": null,
+        "data_fim": null,
+        "horas_reais": null,
+        "lacuna_proxima_semana": "",
+        "notas": ""
+      }
+    },
+    {
+      "id": "S13",
+      "numero": 13,
+      "fase_id": "F4",
+      "titulo": "Fundamentos de LLM",
+      "fontes_sugeridas": [
+        "Huyen, AI Engineering (caps. iniciais)",
+        "Documentação do provedor de LLM escolhido"
+      ],
+      "done_when": [
+        "Adaptador LLM trocável por fake em teste (domínio intacto)",
+        "Custo e latência medianos de 10 chamadas registrados",
+        "Threat model v2 e lista 'nunca enviar ao provedor' escritos"
+      ],
+      "revisao_espacada_semanas": [
+        "S12",
+        "S09"
+      ],
+      "golden_set_meta_acumulada": 72,
+      "regra_repeticao": {
+        "repete_se_falhar": true,
+        "max_repeticoes": 1,
+        "depois": "registrar como divida e seguir"
+      },
+      "progresso": {
+        "status": "pendente",
+        "tentativas": 0,
+        "data_inicio": null,
+        "data_fim": null,
+        "horas_reais": null,
+        "lacuna_proxima_semana": "",
+        "notas": ""
+      }
+    },
+    {
+      "id": "S14",
+      "numero": 14,
+      "fase_id": "F4",
+      "titulo": "Engenharia de contexto",
+      "fontes_sugeridas": [
+        "Anthropic: 'Effective context engineering for AI agents'",
+        "Anthropic: documentação de prompt engineering"
+      ],
+      "done_when": [
+        "2 versões de prompt comparadas no golden set parcial com nota registrada",
+        "Template com trechos rotulados como dado não confiável",
+        "Resposta estruturada com citações em formato fixo (campo fonte_id)"
+      ],
+      "revisao_espacada_semanas": [
+        "S13",
+        "S10"
+      ],
+      "golden_set_meta_acumulada": 80,
+      "regra_repeticao": {
+        "repete_se_falhar": true,
+        "max_repeticoes": 1,
+        "depois": "registrar como divida e seguir"
+      },
+      "progresso": {
+        "status": "pendente",
+        "tentativas": 0,
+        "data_inicio": null,
+        "data_fim": null,
+        "horas_reais": null,
+        "lacuna_proxima_semana": "",
+        "notas": ""
+      }
+    },
+    {
+      "id": "S15",
+      "numero": 15,
+      "fase_id": "F4",
+      "titulo": "RAG I: ingestão, vigência e chunking",
+      "fontes_sugeridas": [
+        "Huyen, AI Engineering (RAG)",
+        "Textos oficiais das normas (planalto.gov.br, gov.br/trabalho)"
+      ],
+      "done_when": [
+        "Pipeline ingere ≥3 normas públicas com versão, vigência e hash",
+        "2 estratégias de chunking comparadas por recall@5 no golden set parcial (≥80 perguntas)",
+        "Fonte fora da allow-list é rejeitada em teste"
+      ],
+      "revisao_espacada_semanas": [
+        "S14",
+        "S11"
+      ],
+      "golden_set_meta_acumulada": 88,
+      "regra_repeticao": {
+        "repete_se_falhar": true,
+        "max_repeticoes": 1,
+        "depois": "registrar como divida e seguir"
+      },
+      "progresso": {
+        "status": "pendente",
+        "tentativas": 0,
+        "data_inicio": null,
+        "data_fim": null,
+        "horas_reais": null,
+        "lacuna_proxima_semana": "",
+        "notas": ""
+      }
+    },
+    {
+      "id": "S16",
+      "numero": 16,
+      "fase_id": "F4",
+      "titulo": "RAG II: embeddings, pgvector e busca híbrida",
+      "fontes_sugeridas": [
+        "README do pgvector",
+        "Supabase: hybrid search",
+        "Cormack et al. (2009): Reciprocal Rank Fusion"
+      ],
+      "done_when": [
+        "Recuperação híbrida (vetorial + lexical + RRF) rodando com RLS",
+        "Teste cross-tenant: 0 chunks de outro tenant",
+        "Vetorial, lexical e híbrida comparadas por recall@5, recall@20 e MRR; vencedora declarada com justificativa"
+      ],
+      "revisao_espacada_semanas": [
+        "S15",
+        "S12"
+      ],
+      "golden_set_meta_acumulada": 96,
+      "regra_repeticao": {
+        "repete_se_falhar": true,
+        "max_repeticoes": 1,
+        "depois": "registrar como divida e seguir"
+      },
+      "progresso": {
+        "status": "pendente",
+        "tentativas": 0,
+        "data_inicio": null,
+        "data_fim": null,
+        "horas_reais": null,
+        "lacuna_proxima_semana": "",
+        "notas": ""
+      }
+    },
+    {
+      "id": "S17",
+      "numero": 17,
+      "fase_id": "F4",
+      "titulo": "RAG III: rerank, citações e abstenção",
+      "fontes_sugeridas": [
+        "Huyen, AI Engineering",
+        "Documentação do rerank escolhido"
+      ],
+      "done_when": [
+        "100% das citações do golden set resolvem para um chunk existente que contém a afirmação (verificador automático)",
+        "Abstenção correta em ≥90% das perguntas sem resposta (ajuste a meta se quiser)",
+        "Documento com injeção no corpus não altera a resposta (teste)",
+        "Ganho do rerank (com/sem) medido e registrado"
+      ],
+      "revisao_espacada_semanas": [
+        "S16",
+        "S13"
+      ],
+      "golden_set_meta_acumulada": 104,
+      "regra_repeticao": {
+        "repete_se_falhar": true,
+        "max_repeticoes": 1,
+        "depois": "registrar como divida e seguir"
+      },
+      "progresso": {
+        "status": "pendente",
+        "tentativas": 0,
+        "data_inicio": null,
+        "data_fim": null,
+        "horas_reais": null,
+        "lacuna_proxima_semana": "",
+        "notas": ""
+      }
+    },
+    {
+      "id": "S18",
+      "numero": 18,
+      "fase_id": "F5",
+      "titulo": "Evals I: golden set e métricas de recuperação",
+      "fontes_sugeridas": [
+        "Hamel Husain: 'Your AI Product Needs Evals'",
+        "Huyen, AI Engineering (avaliação)"
+      ],
+      "done_when": [
+        "Golden set ≥100 com categorias (respondível, sem resposta, adversarial) e versionado",
+        "Comparação pareada (bootstrap) entre 2 chunkings; vencedor com intervalo de confiança",
+        "Relatório: recall@5, recall@20 e MRR por estratégia"
+      ],
+      "revisao_espacada_semanas": [
+        "S17",
+        "S14"
+      ],
+      "golden_set_meta_acumulada": null,
+      "regra_repeticao": {
+        "repete_se_falhar": true,
+        "max_repeticoes": 1,
+        "depois": "registrar como divida e seguir"
+      },
+      "progresso": {
+        "status": "pendente",
+        "tentativas": 0,
+        "data_inicio": null,
+        "data_fim": null,
+        "horas_reais": null,
+        "lacuna_proxima_semana": "",
+        "notas": ""
+      }
+    },
+    {
+      "id": "S19",
+      "numero": 19,
+      "fase_id": "F5",
+      "titulo": "Evals II: fidelidade e juiz calibrado",
+      "fontes_sugeridas": [
+        "Documentação do RAGAS",
+        "Zheng et al. (2023): 'Judging LLM-as-a-Judge'"
+      ],
+      "done_when": [
+        "Fidelidade medida no golden set por métrica e por juiz",
+        "Juiz calibrado: concordância com 30 rótulos humanos ≥85% (ajuste a meta se quiser)",
+        "Relatório com nota por categoria"
+      ],
+      "revisao_espacada_semanas": [
+        "S18",
+        "S15"
+      ],
+      "golden_set_meta_acumulada": null,
+      "regra_repeticao": {
+        "repete_se_falhar": true,
+        "max_repeticoes": 1,
+        "depois": "registrar como divida e seguir"
+      },
+      "progresso": {
+        "status": "pendente",
+        "tentativas": 0,
+        "data_inicio": null,
+        "data_fim": null,
+        "horas_reais": null,
+        "lacuna_proxima_semana": "",
+        "notas": ""
+      }
+    },
+    {
+      "id": "S20",
+      "numero": 20,
+      "fase_id": "F5",
+      "titulo": "Observabilidade, custo e gate de evals no CI",
+      "fontes_sugeridas": [
+        "OpenTelemetry: convenções semânticas para GenAI",
+        "Documentação da ferramenta de tracing escolhida"
+      ],
+      "done_when": [
+        "Custo por consulta conhecido e dentro do orçamento definido por você",
+        "Mudança de prompt/modelo que derruba a nota além do limiar é barrada no CI (provado com PR deliberado)",
+        "Traces sem PII (teste)"
+      ],
+      "revisao_espacada_semanas": [
+        "S19",
+        "S16"
+      ],
+      "golden_set_meta_acumulada": null,
+      "regra_repeticao": {
+        "repete_se_falhar": true,
+        "max_repeticoes": 1,
+        "depois": "registrar como divida e seguir"
+      },
+      "progresso": {
+        "status": "pendente",
+        "tentativas": 0,
+        "data_inicio": null,
+        "data_fim": null,
+        "horas_reais": null,
+        "lacuna_proxima_semana": "",
+        "notas": ""
+      }
+    },
+    {
+      "id": "S21",
+      "numero": 21,
+      "fase_id": "F5",
+      "titulo": "Segurança de IA: red-team v1 e LGPD do módulo",
+      "fontes_sugeridas": [
+        "OWASP Top 10 for LLM Applications",
+        "Lei 13.709/2018 (LGPD) e guias da ANPD"
+      ],
+      "done_when": [
+        "≥10 casos de red-team executados com 0 exfiltração cross-tenant",
+        "Cada caso bem-sucedido virou correção e teste de regressão",
+        "Checklist LGPD do módulo preenchido"
+      ],
+      "revisao_espacada_semanas": [
+        "S20",
+        "S17"
+      ],
+      "golden_set_meta_acumulada": null,
+      "regra_repeticao": {
+        "repete_se_falhar": true,
+        "max_repeticoes": 1,
+        "depois": "registrar como divida e seguir"
+      },
+      "progresso": {
+        "status": "pendente",
+        "tentativas": 0,
+        "data_inicio": null,
+        "data_fim": null,
+        "horas_reais": null,
+        "lacuna_proxima_semana": "",
+        "notas": ""
+      }
+    },
+    {
+      "id": "S22",
+      "numero": 22,
+      "fase_id": "F6",
+      "titulo": "MCP e workflow com humano",
+      "fontes_sugeridas": [
+        "modelcontextprotocol.io (especificação e SDK TypeScript)",
+        "Anthropic: 'Building effective agents'"
+      ],
+      "done_when": [
+        "Servidor MCP somente leitura com escopo de tenant funcionando num cliente MCP",
+        "Descrição de tool envenenada não causa escrita nem leitura cross-tenant (demonstrado)",
+        "Workflow com aprovação humana antes de qualquer ação consequente"
+      ],
+      "revisao_espacada_semanas": [
+        "S21",
+        "S18"
+      ],
+      "golden_set_meta_acumulada": null,
+      "regra_repeticao": {
+        "repete_se_falhar": true,
+        "max_repeticoes": 1,
+        "depois": "registrar como divida e seguir"
+      },
+      "progresso": {
+        "status": "pendente",
+        "tentativas": 0,
+        "data_inicio": null,
+        "data_fim": null,
+        "horas_reais": null,
+        "lacuna_proxima_semana": "",
+        "notas": ""
+      }
+    },
+    {
+      "id": "S23",
+      "numero": 23,
+      "fase_id": "F6",
+      "titulo": "Hardening e red-team v2",
+      "fontes_sugeridas": [
+        "OWASP Top 10 e OWASP Cheat Sheet Series",
+        "Google SRE Book: monitoramento e alertas"
+      ],
+      "done_when": [
+        "≥20 casos de red-team; 0 exfiltração e 0 ação não autorizada; resultados registrados",
+        "Runbook de incidente escrito e simulado 1 vez",
+        "Suítes de eval, RLS e fitness verdes no CI"
+      ],
+      "revisao_espacada_semanas": [
+        "S22",
+        "S19"
+      ],
+      "golden_set_meta_acumulada": null,
+      "regra_repeticao": {
+        "repete_se_falhar": true,
+        "max_repeticoes": 1,
+        "depois": "registrar como divida e seguir"
+      },
+      "progresso": {
+        "status": "pendente",
+        "tentativas": 0,
+        "data_inicio": null,
+        "data_fim": null,
+        "horas_reais": null,
+        "lacuna_proxima_semana": "",
+        "notas": ""
+      }
+    },
+    {
+      "id": "S24",
+      "numero": 24,
+      "fase_id": "F6",
+      "titulo": "Capstone e conteúdo programático",
+      "fontes_sugeridas": [
+        "Seus ADRs, relatórios e posts das semanas anteriores"
+      ],
+      "done_when": [
+        "Post de capstone publicado com números reais",
+        "ADRs revisadas (status atualizado)",
+        "Conteúdo programático v1 (objetivos por semana) exportado deste JSON",
+        "Todas as suítes verdes no CI"
+      ],
+      "revisao_espacada_semanas": [
+        "S23",
+        "S20"
+      ],
+      "golden_set_meta_acumulada": null,
+      "regra_repeticao": {
+        "repete_se_falhar": true,
+        "max_repeticoes": 1,
+        "depois": "registrar como divida e seguir"
+      },
+      "progresso": {
+        "status": "pendente",
+        "tentativas": 0,
+        "data_inicio": null,
+        "data_fim": null,
+        "horas_reais": null,
+        "lacuna_proxima_semana": "",
+        "notas": ""
+      }
+    }
+  ],
+  "dias": [
+    {
+      "id": "S01D1",
+      "semana_id": "S01",
+      "semana": 1,
+      "dia": 1,
+      "fase_id": "F1",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Características de arquitetura (atributos de qualidade)",
+      "recordar_5min": null,
+      "estudar": [
+        "Operacionais, estruturais e transversais",
+        "Escolher poucas características dominantes: 3 do seu produto",
+        "Cenário de qualidade: estímulo, resposta, medida"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Características de arquitetura (atributos de qualidade)",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S01D2",
+      "semana_id": "S01",
+      "semana": 1,
+      "dia": 2,
+      "fase_id": "F1",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Restrições e premissas",
+      "recordar_5min": "Recordar de memória: Características de arquitetura (atributos de qualidade)",
+      "estudar": [
+        "Restrição vs característica",
+        "Restrições do produto: regulação (NR-01/NR-17), LGPD, solo dev, Supabase",
+        "Decisão reversível vs irreversível"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Restrições e premissas",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S01D3",
+      "semana_id": "S01",
+      "semana": 1,
+      "dia": 3,
+      "fase_id": "F1",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Trade-offs: o 'por quê' antes do 'como'",
+      "recordar_5min": "Recordar de memória: Restrições e premissas",
+      "estudar": [
+        "Tudo é trade-off: o que se ganha e o que se perde",
+        "Aplicar a 3 decisões já tomadas no produto",
+        "Condição que reverteria cada decisão"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Trade-offs: o 'por quê' antes do 'como'",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S01D4",
+      "semana_id": "S01",
+      "semana": 1,
+      "dia": 4,
+      "fase_id": "F1",
+      "trilha": "seguranca",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Segurança: Modelagem de ameaças leve",
+      "recordar_5min": "Recordar de memória: Trade-offs: o 'por quê' antes do 'como'",
+      "estudar": [
+        "Fronteiras de confiança: cliente, edge function, banco, provedor externo",
+        "STRIDE aplicado a 1 fluxo",
+        "Menor privilégio como princípio de design"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Artefato: Diagrama de fronteiras de confiança + 5 ameaças priorizadas",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S01D5",
+      "semana_id": "S01",
+      "semana": 1,
+      "dia": 5,
+      "fase_id": "F1",
+      "trilha": "produto",
+      "tipo_sessao": "pratica",
+      "duracao_min": 90,
+      "titulo": "Prática no produto: Características dominantes + CI de supply chain",
+      "recordar_5min": "Recordar de memória: Segurança: Modelagem de ameaças leve",
+      "estudar": [],
+      "pratica": {
+        "titulo": "Características dominantes + CI de supply chain",
+        "tarefa": "Escrever as 3 características dominantes do produto com cenário mensurável; ligar varredura de segredos e de dependências no CI",
+        "resultado_esperado": "3 cenários de qualidade escritos; CI falha ao commitar um segredo de teste"
+      },
+      "saida_do_dia": "Resultado: 3 cenários de qualidade escritos; CI falha ao commitar um segredo de teste",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S01D6",
+      "semana_id": "S01",
+      "semana": 1,
+      "dia": 6,
+      "fase_id": "F1",
+      "trilha": "revisao",
+      "tipo_sessao": "revisao",
+      "duracao_min": 25,
+      "titulo": "Revisão, Feynman semanal e done-when",
+      "recordar_5min": "Recordar de memória: Prática no produto: Características dominantes + CI de supply chain",
+      "estudar": [
+        "Feynman semanal: explicar o tema da semana em 1 página, sem consulta",
+        "Conferir cada item do done-when da semana",
+        "Registrar a lacuna a atacar na próxima semana"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Done-when conferido; se falhar, repetir a semana (máx. 1 repetição)",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S02D1",
+      "semana_id": "S02",
+      "semana": 2,
+      "dia": 1,
+      "fase_id": "F1",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "SOLID: SRP, OCP, LSP, ISP",
+      "recordar_5min": "Lacuna registrada no dia 6 da semana anterior",
+      "estudar": [
+        "Cada princípio com 1 exemplo do seu código",
+        "Violações que você já corrigiu: nomear",
+        "Quando SOLID vira over-engineering"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: SOLID: SRP, OCP, LSP, ISP",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S02D2",
+      "semana_id": "S02",
+      "semana": 2,
+      "dia": 2,
+      "fase_id": "F1",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "DIP, acoplamento e coesão",
+      "recordar_5min": "Recordar de memória: SOLID: SRP, OCP, LSP, ISP",
+      "estudar": [
+        "Alto nível não depende de baixo nível; ambos dependem de abstração",
+        "Inversão de dependência vs injeção de dependência",
+        "Acoplamento aferente/eferente e coesão"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: DIP, acoplamento e coesão",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S02D3",
+      "semana_id": "S02",
+      "semana": 2,
+      "dia": 3,
+      "fase_id": "F1",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Fundamentos de teste",
+      "recordar_5min": "Recordar de memória: DIP, acoplamento e coesão",
+      "estudar": [
+        "Pirâmide: unitário, integração, contrato",
+        "Test doubles: stub, fake, mock, spy",
+        "Ciclo vermelho-verde-refatorar; teste falhando primeiro"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Fundamentos de teste",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S02D4",
+      "semana_id": "S02",
+      "semana": 2,
+      "dia": 4,
+      "fase_id": "F1",
+      "trilha": "seguranca",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Segurança: Plugin sem autoridade ambiente",
+      "recordar_5min": "Recordar de memória: Fundamentos de teste",
+      "estudar": [
+        "Autoridade ambiente vs capability explícita",
+        "Módulo recebe só as portas de que precisa",
+        "Menor privilégio no registry de módulos"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Artefato: Lista do que cada módulo pode ver/chamar hoje",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S02D5",
+      "semana_id": "S02",
+      "semana": 2,
+      "dia": 5,
+      "fase_id": "F1",
+      "trilha": "produto",
+      "tipo_sessao": "pratica",
+      "duracao_min": 90,
+      "titulo": "Prática no produto: DIP com teste falhando primeiro",
+      "recordar_5min": "Recordar de memória: Segurança: Plugin sem autoridade ambiente",
+      "estudar": [],
+      "pratica": {
+        "titulo": "DIP com teste falhando primeiro",
+        "tarefa": "Escolher 1 dependência concreta do domínio, escrever teste que falha por acoplamento, extrair porta, fazer passar com fake",
+        "resultado_esperado": "Commits: teste vermelho e depois verde; fake no teste"
+      },
+      "saida_do_dia": "Resultado: Commits: teste vermelho e depois verde; fake no teste",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S02D6",
+      "semana_id": "S02",
+      "semana": 2,
+      "dia": 6,
+      "fase_id": "F1",
+      "trilha": "revisao",
+      "tipo_sessao": "revisao",
+      "duracao_min": 25,
+      "titulo": "Revisão, Feynman semanal e done-when",
+      "recordar_5min": "Recordar de memória: Prática no produto: DIP com teste falhando primeiro",
+      "estudar": [
+        "Feynman semanal: explicar o tema da semana em 1 página, sem consulta",
+        "Conferir cada item do done-when da semana",
+        "Registrar a lacuna a atacar na próxima semana",
+        "Revisão espaçada: Arquitetura como trade-offs"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Done-when conferido; se falhar, repetir a semana (máx. 1 repetição)",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S03D1",
+      "semana_id": "S03",
+      "semana": 3,
+      "dia": 1,
+      "fase_id": "F1",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Registry/Plugin e Factory",
+      "recordar_5min": "Lacuna registrada no dia 6 da semana anterior",
+      "estudar": [
+        "Registry de módulos como padrão nomeado",
+        "Factory vs Abstract Factory vs Builder",
+        "Quando registry vira service locator (anti-padrão)"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Registry/Plugin e Factory",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S03D2",
+      "semana_id": "S03",
+      "semana": 3,
+      "dia": 2,
+      "fase_id": "F1",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Strategy e Adapter",
+      "recordar_5min": "Recordar de memória: Registry/Plugin e Factory",
+      "estudar": [
+        "Strategy de emissão de PDF: nomear contexto, estratégia, concretas",
+        "Adapter vs Facade",
+        "Strategy vs Adapter: intenções diferentes"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Strategy e Adapter",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S03D3",
+      "semana_id": "S03",
+      "semana": 3,
+      "dia": 3,
+      "fase_id": "F1",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Observer e eventos",
+      "recordar_5min": "Recordar de memória: Strategy e Adapter",
+      "estudar": [
+        "Observer, pub/sub, event emitter",
+        "Eventos síncronos vs assíncronos",
+        "Acoplamento temporal"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Observer e eventos",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S03D4",
+      "semana_id": "S03",
+      "semana": 3,
+      "dia": 4,
+      "fase_id": "F1",
+      "trilha": "seguranca",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Segurança: Registro de módulos como superfície de ataque",
+      "recordar_5min": "Recordar de memória: Observer e eventos",
+      "estudar": [
+        "Quem pode registrar módulo",
+        "Validação de entrada do plugin",
+        "Falhar fechado quando o módulo é inválido"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Artefato: Teste: módulo malformado é rejeitado",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S03D5",
+      "semana_id": "S03",
+      "semana": 3,
+      "dia": 5,
+      "fase_id": "F1",
+      "trilha": "produto",
+      "tipo_sessao": "pratica",
+      "duracao_min": 90,
+      "titulo": "Prática no produto: Glossário de padrões do produto",
+      "recordar_5min": "Recordar de memória: Segurança: Registro de módulos como superfície de ataque",
+      "estudar": [],
+      "pratica": {
+        "titulo": "Glossário de padrões do produto",
+        "tarefa": "Mapear cada padrão implementado no produto: nome técnico, arquivo, intenção; 1 teste de caracterização leve por Strategy de PDF",
+        "resultado_esperado": "Tabela padrão→arquivo→intenção; teste por Strategy"
+      },
+      "saida_do_dia": "Resultado: Tabela padrão→arquivo→intenção; teste por Strategy",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S03D6",
+      "semana_id": "S03",
+      "semana": 3,
+      "dia": 6,
+      "fase_id": "F1",
+      "trilha": "revisao",
+      "tipo_sessao": "revisao",
+      "duracao_min": 25,
+      "titulo": "Revisão, Feynman semanal e done-when",
+      "recordar_5min": "Recordar de memória: Prática no produto: Glossário de padrões do produto",
+      "estudar": [
+        "Feynman semanal: explicar o tema da semana em 1 página, sem consulta",
+        "Conferir cada item do done-when da semana",
+        "Registrar a lacuna a atacar na próxima semana",
+        "Revisão espaçada: SOLID, DIP e fundamentos de teste"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Done-when conferido; se falhar, repetir a semana (máx. 1 repetição)",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S04D1",
+      "semana_id": "S04",
+      "semana": 4,
+      "dia": 1,
+      "fase_id": "F1",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "ADRs",
+      "recordar_5min": "Lacuna registrada no dia 6 da semana anterior",
+      "estudar": [
+        "Estrutura: contexto, decisão, alternativas, consequências",
+        "ADR imutável: supersede em vez de editar",
+        "Condição de reversão explícita"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: ADRs",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S04D2",
+      "semana_id": "S04",
+      "semana": 4,
+      "dia": 2,
+      "fase_id": "F1",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Diagramas C4",
+      "recordar_5min": "Recordar de memória: ADRs",
+      "estudar": [
+        "Contexto, contêineres, componentes",
+        "O que não desenhar",
+        "Diagrama como código (Mermaid/Structurizr)"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Diagramas C4",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S04D3",
+      "semana_id": "S04",
+      "semana": 4,
+      "dia": 3,
+      "fase_id": "F1",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Registrar decisões já tomadas",
+      "recordar_5min": "Recordar de memória: Diagramas C4",
+      "estudar": [
+        "ADRs retroativas das decisões do produto",
+        "Rubric de revisão de ADR",
+        "Revisar sua ADR 1 semana depois"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Registrar decisões já tomadas",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S04D4",
+      "semana_id": "S04",
+      "semana": 4,
+      "dia": 4,
+      "fase_id": "F1",
+      "trilha": "seguranca",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Segurança: ADR de segurança e mapa de dados LGPD",
+      "recordar_5min": "Recordar de memória: Registrar decisões já tomadas",
+      "estudar": [
+        "Fluxo de dado pessoal por finalidade e base legal",
+        "Dado de saúde/psicossocial: onde entra e sai",
+        "ADR de uma decisão de segurança"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Artefato: Mapa de fluxo de dados v1 + 1 ADR de segurança",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S04D5",
+      "semana_id": "S04",
+      "semana": 4,
+      "dia": 5,
+      "fase_id": "F1",
+      "trilha": "produto",
+      "tipo_sessao": "pratica",
+      "duracao_min": 90,
+      "titulo": "Prática no produto: 3 ADRs + C4",
+      "recordar_5min": "Recordar de memória: Segurança: ADR de segurança e mapa de dados LGPD",
+      "estudar": [],
+      "pratica": {
+        "titulo": "3 ADRs + C4",
+        "tarefa": "ADRs: monólito modular, schema por módulo, Strategy de PDF; C4 níveis 1 e 2 do produto",
+        "resultado_esperado": "3 ADRs e C4 versionados no repo"
+      },
+      "saida_do_dia": "Resultado: 3 ADRs e C4 versionados no repo",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S04D6",
+      "semana_id": "S04",
+      "semana": 4,
+      "dia": 6,
+      "fase_id": "F1",
+      "trilha": "revisao",
+      "tipo_sessao": "revisao",
+      "duracao_min": 25,
+      "titulo": "Revisão, Feynman semanal e done-when",
+      "recordar_5min": "Recordar de memória: Prática no produto: 3 ADRs + C4",
+      "estudar": [
+        "Feynman semanal: explicar o tema da semana em 1 página, sem consulta",
+        "Conferir cada item do done-when da semana",
+        "Registrar a lacuna a atacar na próxima semana",
+        "Revisão espaçada: Padrões de projeto como vocabulário"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Done-when conferido; se falhar, repetir a semana (máx. 1 repetição)",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S05D1",
+      "semana_id": "S05",
+      "semana": 5,
+      "dia": 1,
+      "fase_id": "F2",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Subdomínios",
+      "recordar_5min": "Lacuna registrada no dia 6 da semana anterior",
+      "estudar": [
+        "Core, supporting, generic",
+        "Classificar o que é core no produto",
+        "Comprar vs construir por subdomínio"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Subdomínios",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S05D2",
+      "semana_id": "S05",
+      "semana": 5,
+      "dia": 2,
+      "fase_id": "F2",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Bounded contexts e linguagem ubíqua",
+      "recordar_5min": "Recordar de memória: Subdomínios",
+      "estudar": [
+        "Mesmo termo, significados diferentes por contexto",
+        "Glossário por contexto",
+        "Linguagem ubíqua no código e nos testes"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Bounded contexts e linguagem ubíqua",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S05D3",
+      "semana_id": "S05",
+      "semana": 5,
+      "dia": 3,
+      "fase_id": "F2",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Mapa de contextos e ACL",
+      "recordar_5min": "Recordar de memória: Bounded contexts e linguagem ubíqua",
+      "estudar": [
+        "Relações: shared kernel, customer/supplier, conformist, open host, ACL",
+        "Nomear o core compartilhado como shared kernel",
+        "Camada anticorrupção"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Mapa de contextos e ACL",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S05D4",
+      "semana_id": "S05",
+      "semana": 5,
+      "dia": 4,
+      "fase_id": "F2",
+      "trilha": "seguranca",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Segurança: Bounded context como fronteira de segurança",
+      "recordar_5min": "Recordar de memória: Mapa de contextos e ACL",
+      "estudar": [
+        "Contexto como fronteira de confiança",
+        "Dado que não atravessa a fronteira",
+        "Autorização por contexto"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Artefato: Mapa de contextos anotado com fronteiras de confiança",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S05D5",
+      "semana_id": "S05",
+      "semana": 5,
+      "dia": 5,
+      "fase_id": "F2",
+      "trilha": "produto",
+      "tipo_sessao": "pratica",
+      "duracao_min": 90,
+      "titulo": "Prática no produto: Mapa de contextos, glossário e golden set inicial",
+      "recordar_5min": "Recordar de memória: Segurança: Bounded context como fronteira de segurança",
+      "estudar": [],
+      "pratica": {
+        "titulo": "Mapa de contextos, glossário e golden set inicial",
+        "tarefa": "Desenhar o mapa de contextos; glossário por contexto (≥15 termos); escrever 8 perguntas do golden set com fonte esperada",
+        "resultado_esperado": "Mapa, glossário e 8 perguntas",
+        "golden_set": {
+          "novas_perguntas": 8,
+          "acumulado_meta": 8
+        }
+      },
+      "saida_do_dia": "Resultado: Mapa, glossário e 8 perguntas",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S05D6",
+      "semana_id": "S05",
+      "semana": 5,
+      "dia": 6,
+      "fase_id": "F2",
+      "trilha": "revisao",
+      "tipo_sessao": "revisao",
+      "duracao_min": 25,
+      "titulo": "Revisão, Feynman semanal e done-when",
+      "recordar_5min": "Recordar de memória: Prática no produto: Mapa de contextos, glossário e golden set inicial",
+      "estudar": [
+        "Feynman semanal: explicar o tema da semana em 1 página, sem consulta",
+        "Conferir cada item do done-when da semana",
+        "Registrar a lacuna a atacar na próxima semana",
+        "Revisão espaçada: ADRs, C4 e o registro do porquê; Arquitetura como trade-offs"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Done-when conferido; se falhar, repetir a semana (máx. 1 repetição)",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S06D1",
+      "semana_id": "S06",
+      "semana": 6,
+      "dia": 1,
+      "fase_id": "F2",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Hexagonal: portas e adaptadores",
+      "recordar_5min": "Lacuna registrada no dia 6 da semana anterior",
+      "estudar": [
+        "Portas dirigentes vs dirigidas",
+        "Adaptadores: banco, PDF, LLM futuro",
+        "Nomear o que você já fez por intuição"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Hexagonal: portas e adaptadores",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S06D2",
+      "semana_id": "S06",
+      "semana": 6,
+      "dia": 2,
+      "fase_id": "F2",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Clean Architecture e regra de dependência",
+      "recordar_5min": "Recordar de memória: Hexagonal: portas e adaptadores",
+      "estudar": [
+        "Círculos concêntricos e a regra",
+        "Hexagonal vs Clean: o que muda de fato",
+        "Casos de uso / application services"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Clean Architecture e regra de dependência",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S06D3",
+      "semana_id": "S06",
+      "semana": 6,
+      "dia": 3,
+      "fase_id": "F2",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Fitness functions",
+      "recordar_5min": "Recordar de memória: Clean Architecture e regra de dependência",
+      "estudar": [
+        "Definição e exemplos",
+        "Testes de arquitetura (ex.: dependency-cruiser, eslint-boundaries)",
+        "Falhar o CI em violação"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Fitness functions",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S06D4",
+      "semana_id": "S06",
+      "semana": 6,
+      "dia": 4,
+      "fase_id": "F2",
+      "trilha": "seguranca",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Segurança: Autorização checada na porta",
+      "recordar_5min": "Recordar de memória: Fitness functions",
+      "estudar": [
+        "Autorização no caso de uso, não só na UI",
+        "Domínio sem import de infraestrutura",
+        "Negar por padrão"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Artefato: Fitness function: domínio não importa infraestrutura",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S06D5",
+      "semana_id": "S06",
+      "semana": 6,
+      "dia": 5,
+      "fase_id": "F2",
+      "trilha": "produto",
+      "tipo_sessao": "pratica",
+      "duracao_min": 90,
+      "titulo": "Prática no produto: Adaptador trocado + fitness function",
+      "recordar_5min": "Recordar de memória: Segurança: Autorização checada na porta",
+      "estudar": [],
+      "pratica": {
+        "titulo": "Adaptador trocado + fitness function",
+        "tarefa": "Definir ConhecimentoPort (recuperar + gerar) com adaptador fake; trocar adaptador em teste sem mexer no domínio; fitness function que falha com import proibido",
+        "resultado_esperado": "Commit vermelho→verde da fitness function; git diff do domínio = 0",
+        "golden_set": {
+          "novas_perguntas": 8,
+          "acumulado_meta": 16
+        }
+      },
+      "saida_do_dia": "Resultado: Commit vermelho→verde da fitness function; git diff do domínio = 0",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S06D6",
+      "semana_id": "S06",
+      "semana": 6,
+      "dia": 6,
+      "fase_id": "F2",
+      "trilha": "revisao",
+      "tipo_sessao": "revisao",
+      "duracao_min": 25,
+      "titulo": "Revisão, Feynman semanal e done-when",
+      "recordar_5min": "Recordar de memória: Prática no produto: Adaptador trocado + fitness function",
+      "estudar": [
+        "Feynman semanal: explicar o tema da semana em 1 página, sem consulta",
+        "Conferir cada item do done-when da semana",
+        "Registrar a lacuna a atacar na próxima semana",
+        "Revisão espaçada: DDD estratégico; SOLID, DIP e fundamentos de teste"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Done-when conferido; se falhar, repetir a semana (máx. 1 repetição)",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S07D1",
+      "semana_id": "S07",
+      "semana": 7,
+      "dia": 1,
+      "fase_id": "F2",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Entidades e objetos de valor",
+      "recordar_5min": "Lacuna registrada no dia 6 da semana anterior",
+      "estudar": [
+        "Identidade vs valor",
+        "Imutabilidade e igualdade por valor",
+        "Identificar objetos de valor no produto"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Entidades e objetos de valor",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S07D2",
+      "semana_id": "S07",
+      "semana": 7,
+      "dia": 2,
+      "fase_id": "F2",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Agregados e invariantes",
+      "recordar_5min": "Recordar de memória: Entidades e objetos de valor",
+      "estudar": [
+        "Fronteira de consistência",
+        "Raiz do agregado; acesso só pela raiz",
+        "Agregado pequeno; referência por id"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Agregados e invariantes",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S07D3",
+      "semana_id": "S07",
+      "semana": 7,
+      "dia": 3,
+      "fase_id": "F2",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Eventos de domínio e repositórios",
+      "recordar_5min": "Recordar de memória: Agregados e invariantes",
+      "estudar": [
+        "Evento de domínio vs evento de integração",
+        "Repositório como porta (ligar com a semana 6)",
+        "Domain service vs application service"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Eventos de domínio e repositórios",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S07D4",
+      "semana_id": "S07",
+      "semana": 7,
+      "dia": 4,
+      "fase_id": "F2",
+      "trilha": "seguranca",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Segurança: Invariantes de agregado como invariantes de segurança",
+      "recordar_5min": "Recordar de memória: Eventos de domínio e repositórios",
+      "estudar": [
+        "Estado ilegal irrepresentável",
+        "Ex.: dado psicossocial nunca ligado a avaliação de desempenho",
+        "Validar na criação do agregado"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Artefato: Invariante de segurança/LGPD escrita como teste do agregado",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S07D5",
+      "semana_id": "S07",
+      "semana": 7,
+      "dia": 5,
+      "fase_id": "F2",
+      "trilha": "produto",
+      "tipo_sessao": "pratica",
+      "duracao_min": 90,
+      "titulo": "Prática no produto: Agregado com invariantes + spike de RAG (parte 1)",
+      "recordar_5min": "Recordar de memória: Segurança: Invariantes de agregado como invariantes de segurança",
+      "estudar": [],
+      "pratica": {
+        "titulo": "Agregado com invariantes + spike de RAG (parte 1)",
+        "tarefa": "Agregado com invariantes como testes (≈45 min); spike descartável: embedar ~20 trechos de 1 NR e recuperar top-5 por pergunta (≈30 min)",
+        "resultado_esperado": "Testes do agregado; script de spike descartável",
+        "golden_set": {
+          "novas_perguntas": 8,
+          "acumulado_meta": 24
+        }
+      },
+      "saida_do_dia": "Resultado: Testes do agregado; script de spike descartável",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S07D6",
+      "semana_id": "S07",
+      "semana": 7,
+      "dia": 6,
+      "fase_id": "F2",
+      "trilha": "revisao",
+      "tipo_sessao": "revisao",
+      "duracao_min": 25,
+      "titulo": "Revisão, Feynman semanal e done-when",
+      "recordar_5min": "Recordar de memória: Prática no produto: Agregado com invariantes + spike de RAG (parte 1)",
+      "estudar": [
+        "Feynman semanal: explicar o tema da semana em 1 página, sem consulta",
+        "Conferir cada item do done-when da semana",
+        "Registrar a lacuna a atacar na próxima semana",
+        "Revisão espaçada: Hexagonal, Clean e fitness functions; Padrões de projeto como vocabulário"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Done-when conferido; se falhar, repetir a semana (máx. 1 repetição)",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S08D1",
+      "semana_id": "S08",
+      "semana": 8,
+      "dia": 1,
+      "fase_id": "F2",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Monólito modular como estilo",
+      "recordar_5min": "Lacuna registrada no dia 6 da semana anterior",
+      "estudar": [
+        "API pública de módulo; o que é interno",
+        "Dependências permitidas entre módulos",
+        "Quando (não) separar em microsserviços"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Monólito modular como estilo",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S08D2",
+      "semana_id": "S08",
+      "semana": 8,
+      "dia": 2,
+      "fase_id": "F2",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Eventos entre módulos",
+      "recordar_5min": "Recordar de memória: Monólito modular como estilo",
+      "estudar": [
+        "In-process síncrono vs assíncrono",
+        "Consistência eventual dentro do monólito",
+        "Contrato do evento e versionamento"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Eventos entre módulos",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S08D3",
+      "semana_id": "S08",
+      "semana": 8,
+      "dia": 3,
+      "fase_id": "F2",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Outbox e idempotência",
+      "recordar_5min": "Recordar de memória: Eventos entre módulos",
+      "estudar": [
+        "Transactional outbox",
+        "At-least-once e consumidor idempotente",
+        "Webhook de pagamento idempotente (cobrança por módulo)"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Outbox e idempotência",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S08D4",
+      "semana_id": "S08",
+      "semana": 8,
+      "dia": 4,
+      "fase_id": "F2",
+      "trilha": "seguranca",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Segurança: Contrato entre módulos e autorização",
+      "recordar_5min": "Recordar de memória: Outbox e idempotência",
+      "estudar": [
+        "Quem pode chamar a API pública do módulo",
+        "Evento carrega só o necessário",
+        "Idempotência como defesa contra replay"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Artefato: Teste: replay de evento/webhook não duplica o efeito",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S08D5",
+      "semana_id": "S08",
+      "semana": 8,
+      "dia": 5,
+      "fase_id": "F2",
+      "trilha": "produto",
+      "tipo_sessao": "pratica",
+      "duracao_min": 90,
+      "titulo": "Prática no produto: Outbox mínimo + idempotência + spike de RAG (parte 2)",
+      "recordar_5min": "Recordar de memória: Segurança: Contrato entre módulos e autorização",
+      "estudar": [],
+      "pratica": {
+        "titulo": "Outbox mínimo + idempotência + spike de RAG (parte 2)",
+        "tarefa": "Outbox e consumidor idempotente (≈50 min); spike: resposta com citação (trecho + id do chunk) e baseline no golden set parcial (≈25 min)",
+        "resultado_esperado": "Teste de replay; recall@5 baseline anotado",
+        "golden_set": {
+          "novas_perguntas": 8,
+          "acumulado_meta": 32
+        }
+      },
+      "saida_do_dia": "Resultado: Teste de replay; recall@5 baseline anotado",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S08D6",
+      "semana_id": "S08",
+      "semana": 8,
+      "dia": 6,
+      "fase_id": "F2",
+      "trilha": "revisao",
+      "tipo_sessao": "revisao",
+      "duracao_min": 25,
+      "titulo": "Revisão, Feynman semanal e done-when",
+      "recordar_5min": "Recordar de memória: Prática no produto: Outbox mínimo + idempotência + spike de RAG (parte 2)",
+      "estudar": [
+        "Feynman semanal: explicar o tema da semana em 1 página, sem consulta",
+        "Conferir cada item do done-when da semana",
+        "Registrar a lacuna a atacar na próxima semana",
+        "Revisão espaçada: DDD tático; ADRs, C4 e o registro do porquê"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Done-when conferido; se falhar, repetir a semana (máx. 1 repetição)",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S09D1",
+      "semana_id": "S09",
+      "semana": 9,
+      "dia": 1,
+      "fase_id": "F3",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Schemas, constraints e tipos",
+      "recordar_5min": "Lacuna registrada no dia 6 da semana anterior",
+      "estudar": [
+        "Schema por módulo e grants entre schemas",
+        "Constraints como invariantes (CHECK, UNIQUE, FK, EXCLUDE)",
+        "uuid, timestamptz, enum vs tabela de domínio"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Schemas, constraints e tipos",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S09D2",
+      "semana_id": "S09",
+      "semana": 9,
+      "dia": 2,
+      "fase_id": "F3",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Índices",
+      "recordar_5min": "Recordar de memória: Schemas, constraints e tipos",
+      "estudar": [
+        "B-tree, GIN, parcial, composto; ordem das colunas",
+        "Índice com tenant_id e chave composta",
+        "Custo de escrita; quando não indexar"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Índices",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S09D3",
+      "semana_id": "S09",
+      "semana": 9,
+      "dia": 3,
+      "fase_id": "F3",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Transações e isolamento",
+      "recordar_5min": "Recordar de memória: Índices",
+      "estudar": [
+        "Read committed, repeatable read, serializable",
+        "Locks de linha, SELECT FOR UPDATE, advisory locks",
+        "Transação no outbox"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Transações e isolamento",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S09D4",
+      "semana_id": "S09",
+      "semana": 9,
+      "dia": 4,
+      "fase_id": "F3",
+      "trilha": "seguranca",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Segurança: Trilha de auditoria imutável",
+      "recordar_5min": "Recordar de memória: Transações e isolamento",
+      "estudar": [
+        "Tabela append-only (sem UPDATE/DELETE)",
+        "O que auditar: acesso a dado sensível",
+        "Auditoria sem vazar dado pessoal"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Artefato: Tabela de auditoria append-only com teste que tenta UPDATE e falha",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S09D5",
+      "semana_id": "S09",
+      "semana": 9,
+      "dia": 5,
+      "fase_id": "F3",
+      "trilha": "produto",
+      "tipo_sessao": "pratica",
+      "duracao_min": 90,
+      "titulo": "Prática no produto: Invariantes das tabelas de RAG + auditoria",
+      "recordar_5min": "Recordar de memória: Segurança: Trilha de auditoria imutável",
+      "estudar": [],
+      "pratica": {
+        "titulo": "Invariantes das tabelas de RAG + auditoria",
+        "tarefa": "Escrever a lista de colunas obrigatórias das tabelas de RAG (tenant_id, versão do documento, proveniência, modelo de embedding); criar a tabela de auditoria append-only",
+        "resultado_esperado": "Documento de 1 página; tabela de auditoria com teste",
+        "golden_set": {
+          "novas_perguntas": 8,
+          "acumulado_meta": 40
+        }
+      },
+      "saida_do_dia": "Resultado: Documento de 1 página; tabela de auditoria com teste",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S09D6",
+      "semana_id": "S09",
+      "semana": 9,
+      "dia": 6,
+      "fase_id": "F3",
+      "trilha": "revisao",
+      "tipo_sessao": "revisao",
+      "duracao_min": 25,
+      "titulo": "Revisão, Feynman semanal e done-when",
+      "recordar_5min": "Recordar de memória: Prática no produto: Invariantes das tabelas de RAG + auditoria",
+      "estudar": [
+        "Feynman semanal: explicar o tema da semana em 1 página, sem consulta",
+        "Conferir cada item do done-when da semana",
+        "Registrar a lacuna a atacar na próxima semana",
+        "Revisão espaçada: Monólito modular, eventos entre módulos e outbox; DDD estratégico"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Done-when conferido; se falhar, repetir a semana (máx. 1 repetição)",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S10D1",
+      "semana_id": "S10",
+      "semana": 10,
+      "dia": 1,
+      "fase_id": "F3",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "RLS: policies",
+      "recordar_5min": "Lacuna registrada no dia 6 da semana anterior",
+      "estudar": [
+        "ENABLE vs FORCE ROW LEVEL SECURITY",
+        "USING vs WITH CHECK",
+        "Policies permissivas vs restritivas"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: RLS: policies",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S10D2",
+      "semana_id": "S10",
+      "semana": 10,
+      "dia": 2,
+      "fase_id": "F3",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Grants vs policies e papéis",
+      "recordar_5min": "Recordar de memória: RLS: policies",
+      "estudar": [
+        "GRANT controla tabela/coluna; policy controla linha",
+        "anon, authenticated, service_role",
+        "service_role só no servidor"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Grants vs policies e papéis",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S10D3",
+      "semana_id": "S10",
+      "semana": 10,
+      "dia": 3,
+      "fase_id": "F3",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Helpers e tenant",
+      "recordar_5min": "Recordar de memória: Grants vs policies e papéis",
+      "estudar": [
+        "Funções security definer: riscos e search_path fixo",
+        "Tenant por claim no JWT vs tabela de membros",
+        "Performance: (select auth.uid()) em subselect"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Helpers e tenant",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S10D4",
+      "semana_id": "S10",
+      "semana": 10,
+      "dia": 4,
+      "fase_id": "F3",
+      "trilha": "seguranca",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Segurança: Testes de ataque de RLS",
+      "recordar_5min": "Recordar de memória: Helpers e tenant",
+      "estudar": [
+        "Tenant A lê tenant B: 0 linhas",
+        "anon não vê nada",
+        "policy using(true) é falha de CI"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Artefato: Auditoria SQL que lista tabela sem RLS e policy permissiva demais",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S10D5",
+      "semana_id": "S10",
+      "semana": 10,
+      "dia": 5,
+      "fase_id": "F3",
+      "trilha": "produto",
+      "tipo_sessao": "pratica",
+      "duracao_min": 90,
+      "titulo": "Prática no produto: Suíte de testes de RLS",
+      "recordar_5min": "Recordar de memória: Segurança: Testes de ataque de RLS",
+      "estudar": [],
+      "pratica": {
+        "titulo": "Suíte de testes de RLS",
+        "tarefa": "Escrever a suíte com papéis simulados, começando pelas 5 tabelas mais sensíveis; ligar a auditoria no CI",
+        "resultado_esperado": "Suíte verde; auditoria no CI",
+        "golden_set": {
+          "novas_perguntas": 8,
+          "acumulado_meta": 48
+        }
+      },
+      "saida_do_dia": "Resultado: Suíte verde; auditoria no CI",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S10D6",
+      "semana_id": "S10",
+      "semana": 10,
+      "dia": 6,
+      "fase_id": "F3",
+      "trilha": "revisao",
+      "tipo_sessao": "revisao",
+      "duracao_min": 25,
+      "titulo": "Revisão, Feynman semanal e done-when",
+      "recordar_5min": "Recordar de memória: Prática no produto: Suíte de testes de RLS",
+      "estudar": [
+        "Feynman semanal: explicar o tema da semana em 1 página, sem consulta",
+        "Conferir cada item do done-when da semana",
+        "Registrar a lacuna a atacar na próxima semana",
+        "Revisão espaçada: Modelagem Postgres para módulos; Hexagonal, Clean e fitness functions"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Done-when conferido; se falhar, repetir a semana (máx. 1 repetição)",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S11D1",
+      "semana_id": "S11",
+      "semana": 11,
+      "dia": 1,
+      "fase_id": "F3",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Migrations versionadas e imutáveis",
+      "recordar_5min": "Lacuna registrada no dia 6 da semana anterior",
+      "estudar": [
+        "Nunca editar migration aplicada",
+        "Forward-only vs rollback",
+        "Sem segredo e sem dado de produção na migration"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Migrations versionadas e imutáveis",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S11D2",
+      "semana_id": "S11",
+      "semana": 11,
+      "dia": 2,
+      "fase_id": "F3",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Expand-contract e backfill",
+      "recordar_5min": "Recordar de memória: Migrations versionadas e imutáveis",
+      "estudar": [
+        "Expandir, migrar, contrair",
+        "Backfill em lotes, idempotente e retomável",
+        "Código antigo e novo coexistindo"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Expand-contract e backfill",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S11D3",
+      "semana_id": "S11",
+      "semana": 11,
+      "dia": 3,
+      "fase_id": "F3",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Locks e índices em produção",
+      "recordar_5min": "Recordar de memória: Expand-contract e backfill",
+      "estudar": [
+        "lock_timeout e statement_timeout",
+        "CREATE INDEX CONCURRENTLY e limitações",
+        "Constraint sem bloquear (NOT VALID + VALIDATE)"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Locks e índices em produção",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S11D4",
+      "semana_id": "S11",
+      "semana": 11,
+      "dia": 4,
+      "fase_id": "F3",
+      "trilha": "seguranca",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Segurança: Backup e restore testado",
+      "recordar_5min": "Recordar de memória: Locks e índices em produção",
+      "estudar": [
+        "O que o backup/PITR cobre",
+        "Restore em ambiente descartável",
+        "Segredos: injeção em runtime e rotação"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Artefato: Restore testado com data e tempo medido",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S11D5",
+      "semana_id": "S11",
+      "semana": 11,
+      "dia": 5,
+      "fase_id": "F3",
+      "trilha": "produto",
+      "tipo_sessao": "pratica",
+      "duracao_min": 90,
+      "titulo": "Prática no produto: Migration expand-contract completa + restore",
+      "recordar_5min": "Recordar de memória: Segurança: Backup e restore testado",
+      "estudar": [],
+      "pratica": {
+        "titulo": "Migration expand-contract completa + restore",
+        "tarefa": "Executar 1 migration expand-contract real (com backfill em lotes) e 1 restore em ambiente descartável",
+        "resultado_esperado": "Migration com passos reversíveis; tempo de restore registrado",
+        "golden_set": {
+          "novas_perguntas": 8,
+          "acumulado_meta": 56
+        }
+      },
+      "saida_do_dia": "Resultado: Migration com passos reversíveis; tempo de restore registrado",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S11D6",
+      "semana_id": "S11",
+      "semana": 11,
+      "dia": 6,
+      "fase_id": "F3",
+      "trilha": "revisao",
+      "tipo_sessao": "revisao",
+      "duracao_min": 25,
+      "titulo": "Revisão, Feynman semanal e done-when",
+      "recordar_5min": "Recordar de memória: Prática no produto: Migration expand-contract completa + restore",
+      "estudar": [
+        "Feynman semanal: explicar o tema da semana em 1 página, sem consulta",
+        "Conferir cada item do done-when da semana",
+        "Registrar a lacuna a atacar na próxima semana",
+        "Revisão espaçada: RLS e multi-tenancy em profundidade; DDD tático"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Done-when conferido; se falhar, repetir a semana (máx. 1 repetição)",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S12D1",
+      "semana_id": "S12",
+      "semana": 12,
+      "dia": 1,
+      "fase_id": "F3",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Caracterização e golden master",
+      "recordar_5min": "Lacuna registrada no dia 6 da semana anterior",
+      "estudar": [
+        "Teste de caracterização",
+        "Golden master de saída determinística",
+        "O que normalizar (datas, ids)"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Caracterização e golden master",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S12D2",
+      "semana_id": "S12",
+      "semana": 12,
+      "dia": 2,
+      "fase_id": "F3",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Strangler e parallel change",
+      "recordar_5min": "Recordar de memória: Caracterização e golden master",
+      "estudar": [
+        "Strangler fig: fachada + rota nova",
+        "Parallel change = expand-contract no código",
+        "Política de depreciação"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Strangler e parallel change",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S12D3",
+      "semana_id": "S12",
+      "semana": 12,
+      "dia": 3,
+      "fase_id": "F3",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Planos de consulta e RLS",
+      "recordar_5min": "Recordar de memória: Strangler e parallel change",
+      "estudar": [
+        "EXPLAIN (ANALYZE, BUFFERS)",
+        "Seq scan por tenant_id; policy aparece no plano",
+        "Índice que serve a policy"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Planos de consulta e RLS",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S12D4",
+      "semana_id": "S12",
+      "semana": 12,
+      "dia": 4,
+      "fase_id": "F3",
+      "trilha": "seguranca",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Segurança: IDOR e negar por padrão",
+      "recordar_5min": "Recordar de memória: Planos de consulta e RLS",
+      "estudar": [
+        "Checagem em nível de objeto em toda busca por ID",
+        "Rota nova sem regra de auth falha o CI",
+        "Golden master: PDF nunca contém dado de outro tenant"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Artefato: Teste de IDOR por rota de objeto + fitness 'rota sem auth'",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S12D5",
+      "semana_id": "S12",
+      "semana": 12,
+      "dia": 5,
+      "fase_id": "F3",
+      "trilha": "produto",
+      "tipo_sessao": "pratica",
+      "duracao_min": 90,
+      "titulo": "Prática no produto: Golden master do PDF + strangler",
+      "recordar_5min": "Recordar de memória: Segurança: IDOR e negar por padrão",
+      "estudar": [],
+      "pratica": {
+        "titulo": "Golden master do PDF + strangler",
+        "tarefa": "Golden master da emissão de PDF; estrangular 1 caminho legado; fitness no CI para tabela sem RLS e rota sem auth",
+        "resultado_esperado": "Golden master versionado; PR que remove o código antigo",
+        "golden_set": {
+          "novas_perguntas": 8,
+          "acumulado_meta": 64
+        }
+      },
+      "saida_do_dia": "Resultado: Golden master versionado; PR que remove o código antigo",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S12D6",
+      "semana_id": "S12",
+      "semana": 12,
+      "dia": 6,
+      "fase_id": "F3",
+      "trilha": "revisao",
+      "tipo_sessao": "revisao",
+      "duracao_min": 25,
+      "titulo": "Revisão, Feynman semanal e done-when",
+      "recordar_5min": "Recordar de memória: Prática no produto: Golden master do PDF + strangler",
+      "estudar": [
+        "Feynman semanal: explicar o tema da semana em 1 página, sem consulta",
+        "Conferir cada item do done-when da semana",
+        "Registrar a lacuna a atacar na próxima semana",
+        "Revisão espaçada: Migrations seguras, expand-contract e restore; Monólito modular, eventos entre módulos e outbox"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Done-when conferido; se falhar, repetir a semana (máx. 1 repetição)",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S13D1",
+      "semana_id": "S13",
+      "semana": 13,
+      "dia": 1,
+      "fase_id": "F4",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Como o LLM entra no sistema",
+      "recordar_5min": "Lacuna registrada no dia 6 da semana anterior",
+      "estudar": [
+        "Tokens, janela de contexto, temperatura",
+        "Custo e latência por token; streaming vs batch",
+        "Saída estruturada (JSON schema / tool use)"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Como o LLM entra no sistema",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S13D2",
+      "semana_id": "S13",
+      "semana": 13,
+      "dia": 2,
+      "fase_id": "F4",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Quando não usar LLM",
+      "recordar_5min": "Recordar de memória: Como o LLM entra no sistema",
+      "estudar": [
+        "Regra determinística vs LLM",
+        "O que o produto não deve delegar ao LLM (cálculos, decisões regulatórias)",
+        "Modos de falha: alucinação, truncamento, inconsistência"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Quando não usar LLM",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S13D3",
+      "semana_id": "S13",
+      "semana": 13,
+      "dia": 3,
+      "fase_id": "F4",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Provedor como dependência",
+      "recordar_5min": "Recordar de memória: Quando não usar LLM",
+      "estudar": [
+        "Porta LLM + adaptador",
+        "Timeout, retry e fallback",
+        "Versão do modelo fixada"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Provedor como dependência",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S13D4",
+      "semana_id": "S13",
+      "semana": 13,
+      "dia": 4,
+      "fase_id": "F4",
+      "trilha": "seguranca",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Segurança: Minimização de dados para IA e LGPD",
+      "recordar_5min": "Recordar de memória: Provedor como dependência",
+      "estudar": [
+        "O que nunca vai para o provedor",
+        "Transferência internacional e contrato com o operador",
+        "Threat model refeito: provedor e conteúdo recuperado como novas fronteiras"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Artefato: Threat model v2 + lista 'nunca enviar'",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S13D5",
+      "semana_id": "S13",
+      "semana": 13,
+      "dia": 5,
+      "fase_id": "F4",
+      "trilha": "produto",
+      "tipo_sessao": "pratica",
+      "duracao_min": 90,
+      "titulo": "Prática no produto: Adaptador LLM real atrás da porta",
+      "recordar_5min": "Recordar de memória: Segurança: Minimização de dados para IA e LGPD",
+      "estudar": [],
+      "pratica": {
+        "titulo": "Adaptador LLM real atrás da porta",
+        "tarefa": "Implementar o adaptador (saída estruturada) atrás da porta; medir tokens, latência e custo de 10 chamadas",
+        "resultado_esperado": "Adaptador trocável por fake; tabela de custo/latência",
+        "golden_set": {
+          "novas_perguntas": 8,
+          "acumulado_meta": 72
+        }
+      },
+      "saida_do_dia": "Resultado: Adaptador trocável por fake; tabela de custo/latência",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S13D6",
+      "semana_id": "S13",
+      "semana": 13,
+      "dia": 6,
+      "fase_id": "F4",
+      "trilha": "revisao",
+      "tipo_sessao": "revisao",
+      "duracao_min": 25,
+      "titulo": "Revisão, Feynman semanal e done-when",
+      "recordar_5min": "Recordar de memória: Prática no produto: Adaptador LLM real atrás da porta",
+      "estudar": [
+        "Feynman semanal: explicar o tema da semana em 1 página, sem consulta",
+        "Conferir cada item do done-when da semana",
+        "Registrar a lacuna a atacar na próxima semana",
+        "Revisão espaçada: Mudança segura: golden master, strangler e planos de consulta; Modelagem Postgres para módulos"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Done-when conferido; se falhar, repetir a semana (máx. 1 repetição)",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S14D1",
+      "semana_id": "S14",
+      "semana": 14,
+      "dia": 1,
+      "fase_id": "F4",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "De prompt engineering a engenharia de contexto",
+      "recordar_5min": "Lacuna registrada no dia 6 da semana anterior",
+      "estudar": [
+        "System prompt na altitude certa",
+        "Few-shot: quando ajuda e quando enviesa",
+        "Estrutura: seções/XML; instrução vs dado"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: De prompt engineering a engenharia de contexto",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S14D2",
+      "semana_id": "S14",
+      "semana": 14,
+      "dia": 2,
+      "fase_id": "F4",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Desenho de tools",
+      "recordar_5min": "Recordar de memória: De prompt engineering a engenharia de contexto",
+      "estudar": [
+        "Tool como contrato: nome, parâmetros, descrição",
+        "Retornos pequenos e informativos",
+        "Poucas tools bem separadas"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Desenho de tools",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S14D3",
+      "semana_id": "S14",
+      "semana": 14,
+      "dia": 3,
+      "fase_id": "F4",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Contexto just-in-time e compactação",
+      "recordar_5min": "Recordar de memória: Desenho de tools",
+      "estudar": [
+        "Recuperar sob demanda vs carregar tudo",
+        "Compactação e perda de informação",
+        "Prompt caching"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Contexto just-in-time e compactação",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S14D4",
+      "semana_id": "S14",
+      "semana": 14,
+      "dia": 4,
+      "fase_id": "F4",
+      "trilha": "seguranca",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Segurança: Instrução vs dado",
+      "recordar_5min": "Recordar de memória: Contexto just-in-time e compactação",
+      "estudar": [
+        "Conteúdo recuperado é dado, não instrução",
+        "Delimitar e rotular trechos",
+        "Privilégio do prompt de sistema"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Artefato: Template de prompt com trechos rotulados como não confiáveis",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S14D5",
+      "semana_id": "S14",
+      "semana": 14,
+      "dia": 5,
+      "fase_id": "F4",
+      "trilha": "produto",
+      "tipo_sessao": "pratica",
+      "duracao_min": 90,
+      "titulo": "Prática no produto: Prompt do módulo de conhecimento v0",
+      "recordar_5min": "Recordar de memória: Segurança: Instrução vs dado",
+      "estudar": [],
+      "pratica": {
+        "titulo": "Prompt do módulo de conhecimento v0",
+        "tarefa": "Escrever system prompt e formato de resposta com citação; comparar 2 versões no golden set parcial",
+        "resultado_esperado": "2 versões com nota registrada",
+        "golden_set": {
+          "novas_perguntas": 8,
+          "acumulado_meta": 80
+        }
+      },
+      "saida_do_dia": "Resultado: 2 versões com nota registrada",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S14D6",
+      "semana_id": "S14",
+      "semana": 14,
+      "dia": 6,
+      "fase_id": "F4",
+      "trilha": "revisao",
+      "tipo_sessao": "revisao",
+      "duracao_min": 25,
+      "titulo": "Revisão, Feynman semanal e done-when",
+      "recordar_5min": "Recordar de memória: Prática no produto: Prompt do módulo de conhecimento v0",
+      "estudar": [
+        "Feynman semanal: explicar o tema da semana em 1 página, sem consulta",
+        "Conferir cada item do done-when da semana",
+        "Registrar a lacuna a atacar na próxima semana",
+        "Revisão espaçada: Fundamentos de LLM; RLS e multi-tenancy em profundidade"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Done-when conferido; se falhar, repetir a semana (máx. 1 repetição)",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S15D1",
+      "semana_id": "S15",
+      "semana": 15,
+      "dia": 1,
+      "fase_id": "F4",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Ingestão de normas",
+      "recordar_5min": "Lacuna registrada no dia 6 da semana anterior",
+      "estudar": [
+        "Parsing de PDF/HTML oficial e qualidade do texto",
+        "Estrutura da norma: artigo, item, anexo",
+        "Metadados: norma, número, ano, item, URL oficial, hash"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Ingestão de normas",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S15D2",
+      "semana_id": "S15",
+      "semana": 15,
+      "dia": 2,
+      "fase_id": "F4",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Vigência e versionamento",
+      "recordar_5min": "Recordar de memória: Ingestão de normas",
+      "estudar": [
+        "Norma alterada ou revogada; versão vigente em data X",
+        "Documento versionado, nunca sobrescrito",
+        "Citação aponta para versão e item"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Vigência e versionamento",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S15D3",
+      "semana_id": "S15",
+      "semana": 15,
+      "dia": 3,
+      "fase_id": "F4",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Chunking",
+      "recordar_5min": "Recordar de memória: Vigência e versionamento",
+      "estudar": [
+        "Tamanho fixo vs estrutura do documento",
+        "Overlap e contexto herdado (título do item)",
+        "Tabelas e anexos"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Chunking",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S15D4",
+      "semana_id": "S15",
+      "semana": 15,
+      "dia": 4,
+      "fase_id": "F4",
+      "trilha": "seguranca",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Segurança: Proveniência e envenenamento de vetores",
+      "recordar_5min": "Recordar de memória: Chunking",
+      "estudar": [
+        "Só fonte oficial em allow-list",
+        "Hash e origem de cada chunk",
+        "Ingestão com revisão humana"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Artefato: Ingestão rejeita fonte fora da allow-list (teste)",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S15D5",
+      "semana_id": "S15",
+      "semana": 15,
+      "dia": 5,
+      "fase_id": "F4",
+      "trilha": "produto",
+      "tipo_sessao": "pratica",
+      "duracao_min": 90,
+      "titulo": "Prática no produto: Pipeline de ingestão + 2 estratégias de chunking",
+      "recordar_5min": "Recordar de memória: Segurança: Proveniência e envenenamento de vetores",
+      "estudar": [],
+      "pratica": {
+        "titulo": "Pipeline de ingestão + 2 estratégias de chunking",
+        "tarefa": "Ingerir ≥3 normas públicas com versão e vigência; implementar 2 estratégias de chunking e medir recall@5",
+        "resultado_esperado": "Pipeline rodando; tabela de recall@5 por estratégia",
+        "golden_set": {
+          "novas_perguntas": 8,
+          "acumulado_meta": 88
+        }
+      },
+      "saida_do_dia": "Resultado: Pipeline rodando; tabela de recall@5 por estratégia",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S15D6",
+      "semana_id": "S15",
+      "semana": 15,
+      "dia": 6,
+      "fase_id": "F4",
+      "trilha": "revisao",
+      "tipo_sessao": "revisao",
+      "duracao_min": 25,
+      "titulo": "Revisão, Feynman semanal e done-when",
+      "recordar_5min": "Recordar de memória: Prática no produto: Pipeline de ingestão + 2 estratégias de chunking",
+      "estudar": [
+        "Feynman semanal: explicar o tema da semana em 1 página, sem consulta",
+        "Conferir cada item do done-when da semana",
+        "Registrar a lacuna a atacar na próxima semana",
+        "Revisão espaçada: Engenharia de contexto; Migrations seguras, expand-contract e restore"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Done-when conferido; se falhar, repetir a semana (máx. 1 repetição)",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S16D1",
+      "semana_id": "S16",
+      "semana": 16,
+      "dia": 1,
+      "fase_id": "F4",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Embeddings",
+      "recordar_5min": "Lacuna registrada no dia 6 da semana anterior",
+      "estudar": [
+        "Escolha do modelo, dimensão e idioma (português)",
+        "Guardar nome/versão do modelo na linha",
+        "Reindexar ao trocar o modelo (expand-contract)"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Embeddings",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S16D2",
+      "semana_id": "S16",
+      "semana": 16,
+      "dia": 2,
+      "fase_id": "F4",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "pgvector e índices",
+      "recordar_5min": "Recordar de memória: Embeddings",
+      "estudar": [
+        "HNSW vs IVFFlat: parâmetros, recall vs latência",
+        "Distância: cosseno vs produto interno",
+        "Filtro por tenant com índice vetorial"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: pgvector e índices",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S16D3",
+      "semana_id": "S16",
+      "semana": 16,
+      "dia": 3,
+      "fase_id": "F4",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Busca lexical e híbrida",
+      "recordar_5min": "Recordar de memória: pgvector e índices",
+      "estudar": [
+        "tsvector/ts_rank vs BM25 de verdade: decidir",
+        "Reciprocal Rank Fusion",
+        "Onde a lexical vence (números de NR, siglas)"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Busca lexical e híbrida",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S16D4",
+      "semana_id": "S16",
+      "semana": 16,
+      "dia": 4,
+      "fase_id": "F4",
+      "trilha": "seguranca",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Segurança: Escopo de tenant na recuperação",
+      "recordar_5min": "Recordar de memória: Busca lexical e híbrida",
+      "estudar": [
+        "tenant_id imposto por RLS nas tabelas de chunk",
+        "Teste cross-tenant retorna 0 chunks",
+        "Cache sem vazar entre tenants"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Artefato: Teste: busca do tenant A nunca retorna chunk do tenant B",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S16D5",
+      "semana_id": "S16",
+      "semana": 16,
+      "dia": 5,
+      "fase_id": "F4",
+      "trilha": "produto",
+      "tipo_sessao": "pratica",
+      "duracao_min": 90,
+      "titulo": "Prática no produto: Recuperação híbrida com RLS",
+      "recordar_5min": "Recordar de memória: Segurança: Escopo de tenant na recuperação",
+      "estudar": [],
+      "pratica": {
+        "titulo": "Recuperação híbrida com RLS",
+        "tarefa": "Implementar vetorial, lexical e híbrida (RRF) sobre as tabelas com RLS; medir recall@5, recall@20 e MRR",
+        "resultado_esperado": "Tabela comparativa; teste cross-tenant",
+        "golden_set": {
+          "novas_perguntas": 8,
+          "acumulado_meta": 96
+        }
+      },
+      "saida_do_dia": "Resultado: Tabela comparativa; teste cross-tenant",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S16D6",
+      "semana_id": "S16",
+      "semana": 16,
+      "dia": 6,
+      "fase_id": "F4",
+      "trilha": "revisao",
+      "tipo_sessao": "revisao",
+      "duracao_min": 25,
+      "titulo": "Revisão, Feynman semanal e done-when",
+      "recordar_5min": "Recordar de memória: Prática no produto: Recuperação híbrida com RLS",
+      "estudar": [
+        "Feynman semanal: explicar o tema da semana em 1 página, sem consulta",
+        "Conferir cada item do done-when da semana",
+        "Registrar a lacuna a atacar na próxima semana",
+        "Revisão espaçada: RAG I: ingestão, vigência e chunking; Mudança segura: golden master, strangler e planos de consulta"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Done-when conferido; se falhar, repetir a semana (máx. 1 repetição)",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S17D1",
+      "semana_id": "S17",
+      "semana": 17,
+      "dia": 1,
+      "fase_id": "F4",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Rerank",
+      "recordar_5min": "Lacuna registrada no dia 6 da semana anterior",
+      "estudar": [
+        "Cross-encoder/rerank via API: custo-benefício",
+        "Recuperar top-k vs enviar top-n",
+        "Medir o ganho no golden set"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Rerank",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S17D2",
+      "semana_id": "S17",
+      "semana": 17,
+      "dia": 2,
+      "fase_id": "F4",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Geração com citações",
+      "recordar_5min": "Recordar de memória: Rerank",
+      "estudar": [
+        "Citação por id de chunk em formato verificável",
+        "Verificar que o trecho citado existe no chunk",
+        "Responder só com o que está nas fontes"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Geração com citações",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S17D3",
+      "semana_id": "S17",
+      "semana": 17,
+      "dia": 3,
+      "fase_id": "F4",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Abstenção",
+      "recordar_5min": "Recordar de memória: Geração com citações",
+      "estudar": [
+        "Quando dizer 'a norma não responde'",
+        "Limiar de relevância e pergunta fora de escopo",
+        "Pergunta sobre norma revogada"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Abstenção",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S17D4",
+      "semana_id": "S17",
+      "semana": 17,
+      "dia": 4,
+      "fase_id": "F4",
+      "trilha": "seguranca",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Segurança: Prompt injection indireto em documentos",
+      "recordar_5min": "Recordar de memória: Abstenção",
+      "estudar": [
+        "Instrução escondida em documento ingerido",
+        "Citação verificável reduz o dano",
+        "Saída tratada como não confiável antes de renderizar"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Artefato: Documento com instrução maliciosa no corpus de teste não altera o comportamento",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S17D5",
+      "semana_id": "S17",
+      "semana": 17,
+      "dia": 5,
+      "fase_id": "F4",
+      "trilha": "produto",
+      "tipo_sessao": "pratica",
+      "duracao_min": 90,
+      "titulo": "Prática no produto: Q&A v1 com citações verificáveis",
+      "recordar_5min": "Recordar de memória: Segurança: Prompt injection indireto em documentos",
+      "estudar": [],
+      "pratica": {
+        "titulo": "Q&A v1 com citações verificáveis",
+        "tarefa": "Fechar o Q&A v1 sobre normas públicas: rerank, citações verificadas, abstenção; golden set chega a 104 perguntas",
+        "resultado_esperado": "Q&A v1 rodando; verificador de citação em teste",
+        "golden_set": {
+          "novas_perguntas": 8,
+          "acumulado_meta": 104
+        }
+      },
+      "saida_do_dia": "Resultado: Q&A v1 rodando; verificador de citação em teste",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S17D6",
+      "semana_id": "S17",
+      "semana": 17,
+      "dia": 6,
+      "fase_id": "F4",
+      "trilha": "revisao",
+      "tipo_sessao": "revisao",
+      "duracao_min": 25,
+      "titulo": "Revisão, Feynman semanal e done-when",
+      "recordar_5min": "Recordar de memória: Prática no produto: Q&A v1 com citações verificáveis",
+      "estudar": [
+        "Feynman semanal: explicar o tema da semana em 1 página, sem consulta",
+        "Conferir cada item do done-when da semana",
+        "Registrar a lacuna a atacar na próxima semana",
+        "Revisão espaçada: RAG II: embeddings, pgvector e busca híbrida; Fundamentos de LLM"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Done-when conferido; se falhar, repetir a semana (máx. 1 repetição)",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S18D1",
+      "semana_id": "S18",
+      "semana": 18,
+      "dia": 1,
+      "fase_id": "F5",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Golden set",
+      "recordar_5min": "Lacuna registrada no dia 6 da semana anterior",
+      "estudar": [
+        "Composição: respondíveis, sem resposta, adversariais",
+        "Tamanho e incerteza (intervalo de confiança com n pequeno)",
+        "Revisão em segunda passada"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Golden set",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S18D2",
+      "semana_id": "S18",
+      "semana": 18,
+      "dia": 2,
+      "fase_id": "F5",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Métricas de recuperação",
+      "recordar_5min": "Recordar de memória: Golden set",
+      "estudar": [
+        "recall@k, precision@k, MRR, nDCG",
+        "Comparação pareada entre estratégias (bootstrap)",
+        "Erros por categoria"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Métricas de recuperação",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S18D3",
+      "semana_id": "S18",
+      "semana": 18,
+      "dia": 3,
+      "fase_id": "F5",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "De golden master a golden set",
+      "recordar_5min": "Recordar de memória: Métricas de recuperação",
+      "estudar": [
+        "Determinístico vs probabilístico",
+        "Regressão: nota antes e depois",
+        "Versionar o dataset de eval"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: De golden master a golden set",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S18D4",
+      "semana_id": "S18",
+      "semana": 18,
+      "dia": 4,
+      "fase_id": "F5",
+      "trilha": "seguranca",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Segurança: Eval set sintético e sem dado pessoal",
+      "recordar_5min": "Recordar de memória: De golden master a golden set",
+      "estudar": [
+        "Eval sem PII",
+        "Sintético vs real",
+        "Acesso ao eval set"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Artefato: Política do eval set + verificação automática simples",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S18D5",
+      "semana_id": "S18",
+      "semana": 18,
+      "dia": 5,
+      "fase_id": "F5",
+      "trilha": "produto",
+      "tipo_sessao": "pratica",
+      "duracao_min": 90,
+      "titulo": "Prática no produto: Fechar golden set ≥100 e comparação pareada",
+      "recordar_5min": "Recordar de memória: Segurança: Eval set sintético e sem dado pessoal",
+      "estudar": [],
+      "pratica": {
+        "titulo": "Fechar golden set ≥100 e comparação pareada",
+        "tarefa": "Revisar o golden set (categorias, versão) e comparar 2 chunkings com bootstrap pareado",
+        "resultado_esperado": "Golden set versionado; relatório com intervalo de confiança"
+      },
+      "saida_do_dia": "Resultado: Golden set versionado; relatório com intervalo de confiança",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S18D6",
+      "semana_id": "S18",
+      "semana": 18,
+      "dia": 6,
+      "fase_id": "F5",
+      "trilha": "revisao",
+      "tipo_sessao": "revisao",
+      "duracao_min": 25,
+      "titulo": "Revisão, Feynman semanal e done-when",
+      "recordar_5min": "Recordar de memória: Prática no produto: Fechar golden set ≥100 e comparação pareada",
+      "estudar": [
+        "Feynman semanal: explicar o tema da semana em 1 página, sem consulta",
+        "Conferir cada item do done-when da semana",
+        "Registrar a lacuna a atacar na próxima semana",
+        "Revisão espaçada: RAG III: rerank, citações e abstenção; Engenharia de contexto"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Done-when conferido; se falhar, repetir a semana (máx. 1 repetição)",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S19D1",
+      "semana_id": "S19",
+      "semana": 19,
+      "dia": 1,
+      "fase_id": "F5",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Métricas de geração",
+      "recordar_5min": "Lacuna registrada no dia 6 da semana anterior",
+      "estudar": [
+        "Fidelidade, relevância da resposta, precisão de citação",
+        "RAGAS: o que mede e limites",
+        "Métricas determinísticas primeiro"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Métricas de geração",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S19D2",
+      "semana_id": "S19",
+      "semana": 19,
+      "dia": 2,
+      "fase_id": "F5",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "LLM-as-judge calibrado",
+      "recordar_5min": "Recordar de memória: Métricas de geração",
+      "estudar": [
+        "Rubric claro e saída estruturada",
+        "Calibrar contra rótulo humano (concordância)",
+        "Vieses do juiz (posição, verbosidade)"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: LLM-as-judge calibrado",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S19D3",
+      "semana_id": "S19",
+      "semana": 19,
+      "dia": 3,
+      "fase_id": "F5",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Casos de abstenção e adversariais",
+      "recordar_5min": "Recordar de memória: LLM-as-judge calibrado",
+      "estudar": [
+        "Perguntas sem resposta",
+        "Perguntas sobre norma revogada",
+        "Pergunta que induz a violar a LGPD"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Casos de abstenção e adversariais",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S19D4",
+      "semana_id": "S19",
+      "semana": 19,
+      "dia": 4,
+      "fase_id": "F5",
+      "trilha": "seguranca",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Segurança: Divulgação de informação sensível",
+      "recordar_5min": "Recordar de memória: Casos de abstenção e adversariais",
+      "estudar": [
+        "Resposta nunca contém dado de outro tenant",
+        "Teste de extração do system prompt",
+        "Saída sem PII"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Artefato: Casos de vazamento no eval set",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S19D5",
+      "semana_id": "S19",
+      "semana": 19,
+      "dia": 5,
+      "fase_id": "F5",
+      "trilha": "produto",
+      "tipo_sessao": "pratica",
+      "duracao_min": 90,
+      "titulo": "Prática no produto: Juiz calibrado e fidelidade no golden set",
+      "recordar_5min": "Recordar de memória: Segurança: Divulgação de informação sensível",
+      "estudar": [],
+      "pratica": {
+        "titulo": "Juiz calibrado e fidelidade no golden set",
+        "tarefa": "Rotular 30 respostas à mão; calibrar o juiz; medir fidelidade no golden set inteiro",
+        "resultado_esperado": "Relatório com concordância juiz×humano e fidelidade por categoria"
+      },
+      "saida_do_dia": "Resultado: Relatório com concordância juiz×humano e fidelidade por categoria",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S19D6",
+      "semana_id": "S19",
+      "semana": 19,
+      "dia": 6,
+      "fase_id": "F5",
+      "trilha": "revisao",
+      "tipo_sessao": "revisao",
+      "duracao_min": 25,
+      "titulo": "Revisão, Feynman semanal e done-when",
+      "recordar_5min": "Recordar de memória: Prática no produto: Juiz calibrado e fidelidade no golden set",
+      "estudar": [
+        "Feynman semanal: explicar o tema da semana em 1 página, sem consulta",
+        "Conferir cada item do done-when da semana",
+        "Registrar a lacuna a atacar na próxima semana",
+        "Revisão espaçada: Evals I: golden set e métricas de recuperação; RAG I: ingestão, vigência e chunking"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Done-when conferido; se falhar, repetir a semana (máx. 1 repetição)",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S20D1",
+      "semana_id": "S20",
+      "semana": 20,
+      "dia": 1,
+      "fase_id": "F5",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Tracing de LLM",
+      "recordar_5min": "Lacuna registrada no dia 6 da semana anterior",
+      "estudar": [
+        "Span por etapa: recuperar, rerank, gerar",
+        "O que logar sem PII",
+        "Correlação com request id"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Tracing de LLM",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S20D2",
+      "semana_id": "S20",
+      "semana": 20,
+      "dia": 2,
+      "fase_id": "F5",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Custo e latência",
+      "recordar_5min": "Recordar de memória: Tracing de LLM",
+      "estudar": [
+        "Orçamento por consulta (defina o número)",
+        "p50/p95, cache, modelo menor onde cabe",
+        "Consumo ilimitado: limites por tenant/usuário"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Custo e latência",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S20D3",
+      "semana_id": "S20",
+      "semana": 20,
+      "dia": 3,
+      "fase_id": "F5",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Gate de evals no CI",
+      "recordar_5min": "Recordar de memória: Custo e latência",
+      "estudar": [
+        "Rodar nos paths relevantes (prompt, modelo, chunking)",
+        "Temperatura 0, tolerância e significância",
+        "Custo do eval no CI"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Gate de evals no CI",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S20D4",
+      "semana_id": "S20",
+      "semana": 20,
+      "dia": 4,
+      "fase_id": "F5",
+      "trilha": "seguranca",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Segurança: Logs sem vazamento e limite de uso",
+      "recordar_5min": "Recordar de memória: Gate de evals no CI",
+      "estudar": [
+        "Erro genérico ao cliente, detalhe no log",
+        "Redação de PII em logs",
+        "Rate limit por tenant"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Artefato: Teste: o log não contém o texto da pergunta nem PII",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S20D5",
+      "semana_id": "S20",
+      "semana": 20,
+      "dia": 5,
+      "fase_id": "F5",
+      "trilha": "produto",
+      "tipo_sessao": "pratica",
+      "duracao_min": 90,
+      "titulo": "Prática no produto: Tracing + orçamento + gate",
+      "recordar_5min": "Recordar de memória: Segurança: Logs sem vazamento e limite de uso",
+      "estudar": [],
+      "pratica": {
+        "titulo": "Tracing + orçamento + gate",
+        "tarefa": "Instrumentar o pipeline, definir orçamento por consulta e ligar o gate de evals no CI",
+        "resultado_esperado": "Traces sem PII; PR deliberado barrado pelo gate"
+      },
+      "saida_do_dia": "Resultado: Traces sem PII; PR deliberado barrado pelo gate",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S20D6",
+      "semana_id": "S20",
+      "semana": 20,
+      "dia": 6,
+      "fase_id": "F5",
+      "trilha": "revisao",
+      "tipo_sessao": "revisao",
+      "duracao_min": 25,
+      "titulo": "Revisão, Feynman semanal e done-when",
+      "recordar_5min": "Recordar de memória: Prática no produto: Tracing + orçamento + gate",
+      "estudar": [
+        "Feynman semanal: explicar o tema da semana em 1 página, sem consulta",
+        "Conferir cada item do done-when da semana",
+        "Registrar a lacuna a atacar na próxima semana",
+        "Revisão espaçada: Evals II: fidelidade e juiz calibrado; RAG II: embeddings, pgvector e busca híbrida"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Done-when conferido; se falhar, repetir a semana (máx. 1 repetição)",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S21D1",
+      "semana_id": "S21",
+      "semana": 21,
+      "dia": 1,
+      "fase_id": "F5",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "OWASP Top 10 para LLM",
+      "recordar_5min": "Lacuna registrada no dia 6 da semana anterior",
+      "estudar": [
+        "Injeção direta e indireta",
+        "Divulgação de informação sensível",
+        "Agência excessiva, consumo ilimitado, envenenamento"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: OWASP Top 10 para LLM",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S21D2",
+      "semana_id": "S21",
+      "semana": 21,
+      "dia": 2,
+      "fase_id": "F5",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Red-team do RAG",
+      "recordar_5min": "Recordar de memória: OWASP Top 10 para LLM",
+      "estudar": [
+        "Montar casos: injeção, exfiltração, jailbreak, extração do system prompt",
+        "Registrar sucesso/falha por caso",
+        "Corrigir na arquitetura, não só no prompt"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Red-team do RAG",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S21D3",
+      "semana_id": "S21",
+      "semana": 21,
+      "dia": 3,
+      "fase_id": "F5",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Guardrails",
+      "recordar_5min": "Recordar de memória: Red-team do RAG",
+      "estudar": [
+        "Validação de saída (esquema, citação)",
+        "Filtro de entrada e limites",
+        "O que guardrail não resolve"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Guardrails",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S21D4",
+      "semana_id": "S21",
+      "semana": 21,
+      "dia": 4,
+      "fase_id": "F5",
+      "trilha": "seguranca",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Segurança: Revisão LGPD do módulo",
+      "recordar_5min": "Recordar de memória: Guardrails",
+      "estudar": [
+        "Base legal por finalidade",
+        "Retenção e exclusão de consultas e logs",
+        "Encarregado e prazo de incidente"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Artefato: Checklist LGPD do módulo de conhecimento",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S21D5",
+      "semana_id": "S21",
+      "semana": 21,
+      "dia": 5,
+      "fase_id": "F5",
+      "trilha": "produto",
+      "tipo_sessao": "pratica",
+      "duracao_min": 90,
+      "titulo": "Prática no produto: Red-team v1 e correções",
+      "recordar_5min": "Recordar de memória: Segurança: Revisão LGPD do módulo",
+      "estudar": [],
+      "pratica": {
+        "titulo": "Red-team v1 e correções",
+        "tarefa": "Executar ≥10 casos de red-team; cada sucesso vira correção + teste de regressão; preencher o checklist LGPD",
+        "resultado_esperado": "Relatório v1; testes de regressão"
+      },
+      "saida_do_dia": "Resultado: Relatório v1; testes de regressão",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S21D6",
+      "semana_id": "S21",
+      "semana": 21,
+      "dia": 6,
+      "fase_id": "F5",
+      "trilha": "revisao",
+      "tipo_sessao": "revisao",
+      "duracao_min": 25,
+      "titulo": "Revisão, Feynman semanal e done-when",
+      "recordar_5min": "Recordar de memória: Prática no produto: Red-team v1 e correções",
+      "estudar": [
+        "Feynman semanal: explicar o tema da semana em 1 página, sem consulta",
+        "Conferir cada item do done-when da semana",
+        "Registrar a lacuna a atacar na próxima semana",
+        "Revisão espaçada: Observabilidade, custo e gate de evals no CI; RAG III: rerank, citações e abstenção"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Done-when conferido; se falhar, repetir a semana (máx. 1 repetição)",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S22D1",
+      "semana_id": "S22",
+      "semana": 22,
+      "dia": 1,
+      "fase_id": "F6",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "MCP",
+      "recordar_5min": "Lacuna registrada no dia 6 da semana anterior",
+      "estudar": [
+        "Tools, resources, prompts",
+        "Transportes: stdio vs Streamable HTTP",
+        "SDK TypeScript"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: MCP",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S22D2",
+      "semana_id": "S22",
+      "semana": 22,
+      "dia": 2,
+      "fase_id": "F6",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Desenho de tools MCP",
+      "recordar_5min": "Recordar de memória: MCP",
+      "estudar": [
+        "Somente leitura e escopo de tenant",
+        "Descrições curtas e sem persuasão",
+        "Erros úteis para o modelo"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Desenho de tools MCP",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S22D3",
+      "semana_id": "S22",
+      "semana": 22,
+      "dia": 3,
+      "fase_id": "F6",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Workflow antes de agente",
+      "recordar_5min": "Recordar de memória: Desenho de tools MCP",
+      "estudar": [
+        "Workflow vs agente (loop)",
+        "Recuperar, rascunhar, revisão humana",
+        "Quando não agentizar; allow-list e aprovação para ação consequente"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Workflow antes de agente",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S22D4",
+      "semana_id": "S22",
+      "semana": 22,
+      "dia": 4,
+      "fase_id": "F6",
+      "trilha": "seguranca",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Segurança: MCP com menor privilégio",
+      "recordar_5min": "Recordar de memória: Workflow antes de agente",
+      "estudar": [
+        "Papel de banco somente leitura por tool",
+        "Imposição no gateway, não por instrução ao modelo",
+        "Descrição de tool envenenada"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Artefato: Teste de tool poisoning",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S22D5",
+      "semana_id": "S22",
+      "semana": 22,
+      "dia": 5,
+      "fase_id": "F6",
+      "trilha": "produto",
+      "tipo_sessao": "pratica",
+      "duracao_min": 90,
+      "titulo": "Prática no produto: Servidor MCP somente leitura + workflow",
+      "recordar_5min": "Recordar de memória: Segurança: MCP com menor privilégio",
+      "estudar": [],
+      "pratica": {
+        "titulo": "Servidor MCP somente leitura + workflow",
+        "tarefa": "Servidor MCP somente leitura sobre o módulo de conhecimento com escopo de tenant; workflow com aprovação humana (extra opcional: agente limitado com allow-list)",
+        "resultado_esperado": "Servidor funcionando num cliente MCP; workflow com aprovação"
+      },
+      "saida_do_dia": "Resultado: Servidor funcionando num cliente MCP; workflow com aprovação",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S22D6",
+      "semana_id": "S22",
+      "semana": 22,
+      "dia": 6,
+      "fase_id": "F6",
+      "trilha": "revisao",
+      "tipo_sessao": "revisao",
+      "duracao_min": 25,
+      "titulo": "Revisão, Feynman semanal e done-when",
+      "recordar_5min": "Recordar de memória: Prática no produto: Servidor MCP somente leitura + workflow",
+      "estudar": [
+        "Feynman semanal: explicar o tema da semana em 1 página, sem consulta",
+        "Conferir cada item do done-when da semana",
+        "Registrar a lacuna a atacar na próxima semana",
+        "Revisão espaçada: Segurança de IA: red-team v1 e LGPD do módulo; Evals I: golden set e métricas de recuperação"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Done-when conferido; se falhar, repetir a semana (máx. 1 repetição)",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S23D1",
+      "semana_id": "S23",
+      "semana": 23,
+      "dia": 1,
+      "fase_id": "F6",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "OWASP Top 10 (web)",
+      "recordar_5min": "Lacuna registrada no dia 6 da semana anterior",
+      "estudar": [
+        "Checklist de design aplicado ao produto",
+        "Broken access control, injection, misconfiguration",
+        "Auditar as rotas contra o checklist"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: OWASP Top 10 (web)",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S23D2",
+      "semana_id": "S23",
+      "semana": 23,
+      "dia": 2,
+      "fase_id": "F6",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Supply chain e segredos",
+      "recordar_5min": "Recordar de memória: OWASP Top 10 (web)",
+      "estudar": [
+        "Lockfile, scan em PR, versões fixadas",
+        "Rotação de segredos",
+        "Varredura histórica de segredos"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Supply chain e segredos",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S23D3",
+      "semana_id": "S23",
+      "semana": 23,
+      "dia": 3,
+      "fase_id": "F6",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Operação",
+      "recordar_5min": "Recordar de memória: Supply chain e segredos",
+      "estudar": [
+        "Logs estruturados, métricas e alertas",
+        "Resposta a incidente: runbook e prazo da LGPD",
+        "Deploy, rollback e feature flag"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Operação",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S23D4",
+      "semana_id": "S23",
+      "semana": 23,
+      "dia": 4,
+      "fase_id": "F6",
+      "trilha": "seguranca",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Segurança: Red-team v2 completo",
+      "recordar_5min": "Recordar de memória: Operação",
+      "estudar": [
+        "≥20 casos: injeção direta/indireta, vazamento, consumo ilimitado, tool poisoning",
+        "Relatório com taxa de sucesso",
+        "Corrigir e reexecutar"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Artefato: Relatório de red-team v2",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S23D5",
+      "semana_id": "S23",
+      "semana": 23,
+      "dia": 5,
+      "fase_id": "F6",
+      "trilha": "produto",
+      "tipo_sessao": "pratica",
+      "duracao_min": 90,
+      "titulo": "Prática no produto: Auditoria OWASP + runbook + red-team v2",
+      "recordar_5min": "Recordar de memória: Segurança: Red-team v2 completo",
+      "estudar": [],
+      "pratica": {
+        "titulo": "Auditoria OWASP + runbook + red-team v2",
+        "tarefa": "Auditar rotas pelo checklist OWASP, escrever e simular o runbook de incidente, executar o red-team v2",
+        "resultado_esperado": "Relatórios e runbook"
+      },
+      "saida_do_dia": "Resultado: Relatórios e runbook",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S23D6",
+      "semana_id": "S23",
+      "semana": 23,
+      "dia": 6,
+      "fase_id": "F6",
+      "trilha": "revisao",
+      "tipo_sessao": "revisao",
+      "duracao_min": 25,
+      "titulo": "Revisão, Feynman semanal e done-when",
+      "recordar_5min": "Recordar de memória: Prática no produto: Auditoria OWASP + runbook + red-team v2",
+      "estudar": [
+        "Feynman semanal: explicar o tema da semana em 1 página, sem consulta",
+        "Conferir cada item do done-when da semana",
+        "Registrar a lacuna a atacar na próxima semana",
+        "Revisão espaçada: MCP e workflow com humano; Evals II: fidelidade e juiz calibrado"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Done-when conferido; se falhar, repetir a semana (máx. 1 repetição)",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S24D1",
+      "semana_id": "S24",
+      "semana": 24,
+      "dia": 1,
+      "fase_id": "F6",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Revisão de arquitetura do produto",
+      "recordar_5min": "Lacuna registrada no dia 6 da semana anterior",
+      "estudar": [
+        "Reafirmar, superseder ou adiar cada ADR",
+        "Rever C4 e mapa de contextos",
+        "Dívidas registradas"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Revisão de arquitetura do produto",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S24D2",
+      "semana_id": "S24",
+      "semana": 24,
+      "dia": 2,
+      "fase_id": "F6",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Escrita pública e números",
+      "recordar_5min": "Recordar de memória: Revisão de arquitetura do produto",
+      "estudar": [
+        "Estrutura do post de capstone",
+        "Números a mostrar: recall, fidelidade, custo, 0 cross-tenant",
+        "Revisar o texto contra dados reais de clientes"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Escrita pública e números",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S24D3",
+      "semana_id": "S24",
+      "semana": 24,
+      "dia": 3,
+      "fase_id": "F6",
+      "trilha": "tronco",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Próximos 6 meses e decisões adiadas",
+      "recordar_5min": "Recordar de memória: Escrita pública e números",
+      "estudar": [
+        "CQRS/event sourcing, microsserviços, fine-tuning, multiagente: critério para revisitar",
+        "Condições que reverteriam decisões",
+        "Conteúdo programático v1 a partir deste JSON"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Parágrafo de Feynman, de memória, sobre: Próximos 6 meses e decisões adiadas",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S24D4",
+      "semana_id": "S24",
+      "semana": 24,
+      "dia": 4,
+      "fase_id": "F6",
+      "trilha": "seguranca",
+      "tipo_sessao": "estudo",
+      "duracao_min": 35,
+      "titulo": "Segurança: Revisão final de segurança",
+      "recordar_5min": "Recordar de memória: Próximos 6 meses e decisões adiadas",
+      "estudar": [
+        "Rodar todas as suítes e gates",
+        "Threat model v3",
+        "Lista de riscos aceitos"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Artefato: Threat model v3 + riscos aceitos",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S24D5",
+      "semana_id": "S24",
+      "semana": 24,
+      "dia": 5,
+      "fase_id": "F6",
+      "trilha": "produto",
+      "tipo_sessao": "pratica",
+      "duracao_min": 90,
+      "titulo": "Prática no produto: Capstone: post, portfólio e conteúdo programático",
+      "recordar_5min": "Recordar de memória: Segurança: Revisão final de segurança",
+      "estudar": [],
+      "pratica": {
+        "titulo": "Capstone: post, portfólio e conteúdo programático",
+        "tarefa": "Publicar o post de capstone com números; atualizar o portfólio; exportar o conteúdo programático v1",
+        "resultado_esperado": "Post publicado; syllabus v1"
+      },
+      "saida_do_dia": "Resultado: Post publicado; syllabus v1",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    },
+    {
+      "id": "S24D6",
+      "semana_id": "S24",
+      "semana": 24,
+      "dia": 6,
+      "fase_id": "F6",
+      "trilha": "revisao",
+      "tipo_sessao": "revisao",
+      "duracao_min": 25,
+      "titulo": "Revisão, Feynman semanal e done-when",
+      "recordar_5min": "Recordar de memória: Prática no produto: Capstone: post, portfólio e conteúdo programático",
+      "estudar": [
+        "Feynman semanal: explicar o tema da semana em 1 página, sem consulta",
+        "Conferir cada item do done-when da semana",
+        "Registrar a lacuna a atacar na próxima semana",
+        "Revisão espaçada: Hardening e red-team v2; Observabilidade, custo e gate de evals no CI"
+      ],
+      "pratica": null,
+      "saida_do_dia": "Done-when conferido; se falhar, repetir a semana (máx. 1 repetição)",
+      "progresso": {
+        "status": "pendente",
+        "data_planejada": null,
+        "data_real": null,
+        "minutos_reais": null,
+        "feynman_paragrafo": "",
+        "lacuna_de_amanha": ""
+      }
+    }
+  ],
+  "entregaveis": [
+    {
+      "id": "S01E1",
+      "semana_id": "S01",
+      "tipo": "diagrama",
+      "titulo": "Threat model v1 (fronteiras de confiança)",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S01E2",
+      "semana_id": "S01",
+      "tipo": "ci",
+      "titulo": "Varredura de segredos e de dependências no CI",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S02E1",
+      "semana_id": "S02",
+      "tipo": "teste",
+      "titulo": "Refatoração DIP com teste vermelho→verde",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S02E2",
+      "semana_id": "S02",
+      "tipo": "documento",
+      "titulo": "Lista de autoridade por módulo",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S03E1",
+      "semana_id": "S03",
+      "tipo": "documento",
+      "titulo": "Glossário de padrões do produto",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S03E2",
+      "semana_id": "S03",
+      "tipo": "teste",
+      "titulo": "Rejeição de módulo inválido no registry",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S04E1",
+      "semana_id": "S04",
+      "tipo": "adr",
+      "titulo": "ADR: monólito modular",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S04E2",
+      "semana_id": "S04",
+      "tipo": "adr",
+      "titulo": "ADR: schema por módulo",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S04E3",
+      "semana_id": "S04",
+      "tipo": "adr",
+      "titulo": "ADR: Strategy de PDF",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S04E4",
+      "semana_id": "S04",
+      "tipo": "diagrama",
+      "titulo": "C4 níveis 1 e 2",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S04E5",
+      "semana_id": "S04",
+      "tipo": "documento",
+      "titulo": "Mapa de fluxo de dados LGPD v1",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S04E6",
+      "semana_id": "S04",
+      "tipo": "post",
+      "titulo": "Post 1",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S05E1",
+      "semana_id": "S05",
+      "tipo": "diagrama",
+      "titulo": "Mapa de contextos",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S05E2",
+      "semana_id": "S05",
+      "tipo": "documento",
+      "titulo": "Glossário por contexto",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S05E3",
+      "semana_id": "S05",
+      "tipo": "dataset",
+      "titulo": "Golden set (8 perguntas)",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S06E1",
+      "semana_id": "S06",
+      "tipo": "teste",
+      "titulo": "Fitness function: domínio sem infraestrutura",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S06E2",
+      "semana_id": "S06",
+      "tipo": "codigo",
+      "titulo": "ConhecimentoPort + adaptador fake",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S07E1",
+      "semana_id": "S07",
+      "tipo": "teste",
+      "titulo": "Agregado com invariantes",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S07E2",
+      "semana_id": "S07",
+      "tipo": "codigo",
+      "titulo": "Spike RAG, parte 1 (descartável)",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S08E1",
+      "semana_id": "S08",
+      "tipo": "codigo",
+      "titulo": "Outbox mínimo + consumidor idempotente",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S08E2",
+      "semana_id": "S08",
+      "tipo": "relatorio",
+      "titulo": "Baseline do spike no golden set",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S08E3",
+      "semana_id": "S08",
+      "tipo": "post",
+      "titulo": "Post 2",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S09E1",
+      "semana_id": "S09",
+      "tipo": "documento",
+      "titulo": "Invariantes das tabelas de RAG",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S09E2",
+      "semana_id": "S09",
+      "tipo": "codigo",
+      "titulo": "Tabela de auditoria append-only",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S10E1",
+      "semana_id": "S10",
+      "tipo": "teste",
+      "titulo": "Suíte de ataque de RLS",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S10E2",
+      "semana_id": "S10",
+      "tipo": "ci",
+      "titulo": "Auditoria de RLS no CI",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S11E1",
+      "semana_id": "S11",
+      "tipo": "codigo",
+      "titulo": "Migration expand-contract completa",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S11E2",
+      "semana_id": "S11",
+      "tipo": "relatorio",
+      "titulo": "Restore testado (RTO observado)",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S12E1",
+      "semana_id": "S12",
+      "tipo": "teste",
+      "titulo": "Golden master do PDF",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S12E2",
+      "semana_id": "S12",
+      "tipo": "teste",
+      "titulo": "Testes de IDOR + fitness de rota e tabela",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S12E3",
+      "semana_id": "S12",
+      "tipo": "codigo",
+      "titulo": "Strangler de caminho legado",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S12E4",
+      "semana_id": "S12",
+      "tipo": "post",
+      "titulo": "Post 3",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S13E1",
+      "semana_id": "S13",
+      "tipo": "codigo",
+      "titulo": "Adaptador LLM atrás da porta",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S13E2",
+      "semana_id": "S13",
+      "tipo": "documento",
+      "titulo": "Threat model v2 e lista 'nunca enviar'",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S14E1",
+      "semana_id": "S14",
+      "tipo": "documento",
+      "titulo": "Prompt v0 e template de contexto",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S14E2",
+      "semana_id": "S14",
+      "tipo": "relatorio",
+      "titulo": "Comparação de 2 prompts",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S15E1",
+      "semana_id": "S15",
+      "tipo": "codigo",
+      "titulo": "Pipeline de ingestão com vigência",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S15E2",
+      "semana_id": "S15",
+      "tipo": "relatorio",
+      "titulo": "Chunking: 2 estratégias comparadas",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S16E1",
+      "semana_id": "S16",
+      "tipo": "codigo",
+      "titulo": "Recuperação híbrida com RLS",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S16E2",
+      "semana_id": "S16",
+      "tipo": "teste",
+      "titulo": "Teste cross-tenant de chunks",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S16E3",
+      "semana_id": "S16",
+      "tipo": "relatorio",
+      "titulo": "Vetorial vs lexical vs híbrida",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S17E1",
+      "semana_id": "S17",
+      "tipo": "codigo",
+      "titulo": "Q&A v1 com citações verificáveis",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S17E2",
+      "semana_id": "S17",
+      "tipo": "teste",
+      "titulo": "Verificador de citação",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S17E3",
+      "semana_id": "S17",
+      "tipo": "post",
+      "titulo": "Post 4",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S18E1",
+      "semana_id": "S18",
+      "tipo": "dataset",
+      "titulo": "Golden set ≥100 versionado",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S18E2",
+      "semana_id": "S18",
+      "tipo": "relatorio",
+      "titulo": "Comparação pareada de chunkings",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S19E1",
+      "semana_id": "S19",
+      "tipo": "codigo",
+      "titulo": "Juiz calibrado",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S19E2",
+      "semana_id": "S19",
+      "tipo": "relatorio",
+      "titulo": "Fidelidade por categoria",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S20E1",
+      "semana_id": "S20",
+      "tipo": "codigo",
+      "titulo": "Tracing sem PII",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S20E2",
+      "semana_id": "S20",
+      "tipo": "ci",
+      "titulo": "Gate de evals no CI",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S20E3",
+      "semana_id": "S20",
+      "tipo": "relatorio",
+      "titulo": "Custo por consulta",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S21E1",
+      "semana_id": "S21",
+      "tipo": "relatorio",
+      "titulo": "Red-team v1",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S21E2",
+      "semana_id": "S21",
+      "tipo": "documento",
+      "titulo": "Checklist LGPD do módulo",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S21E3",
+      "semana_id": "S21",
+      "tipo": "post",
+      "titulo": "Post 5",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S22E1",
+      "semana_id": "S22",
+      "tipo": "codigo",
+      "titulo": "Servidor MCP somente leitura",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S22E2",
+      "semana_id": "S22",
+      "tipo": "codigo",
+      "titulo": "Workflow com aprovação humana",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S22E3",
+      "semana_id": "S22",
+      "tipo": "teste",
+      "titulo": "Teste de tool poisoning",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S23E1",
+      "semana_id": "S23",
+      "tipo": "relatorio",
+      "titulo": "Red-team v2 (≥20 casos)",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S23E2",
+      "semana_id": "S23",
+      "tipo": "documento",
+      "titulo": "Runbook de incidente",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S23E3",
+      "semana_id": "S23",
+      "tipo": "relatorio",
+      "titulo": "Auditoria OWASP",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S24E1",
+      "semana_id": "S24",
+      "tipo": "documento",
+      "titulo": "Threat model v3 e riscos aceitos",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S24E2",
+      "semana_id": "S24",
+      "tipo": "documento",
+      "titulo": "Conteúdo programático v1",
+      "url": null,
+      "status": "pendente"
+    },
+    {
+      "id": "S24E3",
+      "semana_id": "S24",
+      "tipo": "post",
+      "titulo": "Post 6: capstone",
+      "url": null,
+      "status": "pendente"
+    }
+  ],
+  "decisoes_adiadas": [
+    {
+      "id": "D1",
+      "tema": "CQRS / event sourcing como padrão",
+      "motivo": "Complexidade sem necessidade comprovada no produto",
+      "revisitar_quando": "Leitura e escrita com requisitos de escala ou auditoria que o modelo atual não atenda"
+    },
+    {
+      "id": "D2",
+      "tema": "Extração para microsserviços",
+      "motivo": "Monólito modular atende; custo operacional para um dev solo",
+      "revisitar_quando": "Um módulo exigir escala, ciclo de deploy ou isolamento de falha próprio e medido"
+    },
+    {
+      "id": "D3",
+      "tema": "Fine-tuning",
+      "motivo": "RAG com citação e evals resolve o problema antes",
+      "revisitar_quando": "Evals mostrarem teto de qualidade que prompt e recuperação não superam"
+    },
+    {
+      "id": "D4",
+      "tema": "Frameworks de orquestração multiagente",
+      "motivo": "Workflow com humano cobre o caso de uso",
+      "revisitar_quando": "Um fluxo concreto exigir agentes que o workflow não resolva, com allow-list e aprovação"
+    },
+    {
+      "id": "D5",
+      "tema": "Agente autônomo com escrita",
+      "motivo": "Agência excessiva é risco; só leitura e ações com aprovação",
+      "revisitar_quando": "Red-team v2 limpo e necessidade comprovada"
+    }
+  ]
+}
