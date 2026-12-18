@@ -412,3 +412,15 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+.estudos-explicacao {
+  max-width: 62ch;
+  margin: 14px 0 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line, #1e293b);
+  border-left: 3px solid var(--accent, #22d3ee);
+  background: var(--panel, #0d121b);
+  color: var(--text, #f1f5f9);
+  font-size: 1rem;
+  line-height: 1.65;
+}

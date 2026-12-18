@@ -114,6 +114,13 @@ export default function TrilhaEstudos() {
         <p className="eyebrow">trilha de estudos</p>
         <h1>Engenharia de Software, Arquitetura e IA aplicada</h1>
         <p className="estudos-descricao">{trilha.meta.descricao}</p>
+        <p className="estudos-explicacao">
+          Esta é a trilha de estudos que eu criei pra mim — Engenharia de Software e AI
+          Engineer, dia a dia. Você pode acompanhar daqui também: marque os dias conforme
+          for estudando. Seu progresso fica salvo no seu navegador, no IndexedDB, sem conta
+          e sem servidor — se limpar os dados do site ou trocar de navegador ou aparelho,
+          ele some.
+        </p>
 
         <div className="estudos-resumo">
           <div className="estudos-resumo-numeros">
@@ -140,9 +147,6 @@ export default function TrilhaEstudos() {
           ) : (
             carregado && <p className="estudos-concluida">Trilha concluída. 🎉</p>
           )}
-          <p className="estudos-nota">
-            O progresso fica salvo neste navegador (IndexedDB), sem conta e sem servidor.
-          </p>
         </div>
       </header>
 
